@@ -1,7 +1,7 @@
 <template>
     <div class="cards">
         <section
-            v-for="group in groups"
+            v-for="group in copy.capabilities.groups"
             :key="group.title"
             class="card"
         >
@@ -22,67 +22,29 @@
                     class="item experiment"
                 >
                     <span>{{ item }}</span>
-                    <span class="tag">EXPERIMENT</span>
+                    <span class="tag">{{ copy.capabilities.experimentTag }}</span>
                 </p>
             </div>
         </section>
     </div>
 </template>
 <script lang="ts" setup>
-type Group = {
-    title: string;
-    items: string[];
-    experiments?: string[];
-};
-
-// 僅列出已在作品中實作的能力；尚未有正式交付經驗者標記為 Experiment
-const groups: Group[] = [
-    {
-        title: 'AI Engineering',
-        items: [
-            'AI-assisted Development（SDD 規格驅動開發）',
-            'LLM API Integration（Structured Outputs）',
-            'LLM Evaluation（評估資料集與自動評分）',
-        ],
-        experiments: ['RAG / Embedding', 'Function Calling'],
-    },
-    {
-        title: 'Backend & Integration',
-        items: [
-            'RESTful API',
-            'Authentication / RBAC',
-            'Third-party Login（Google / LINE / OTP）',
-            'Firebase / Firestore',
-            'PostgreSQL（Drizzle、交易與併發控制）',
-        ],
-    },
-    {
-        title: 'Frontend & Product',
-        items: [
-            'Vue / Nuxt / TypeScript',
-            'Admin Dashboard',
-            'SaaS Architecture（Monorepo）',
-            'LINE LIFF',
-        ],
-    },
-    {
-        title: 'Deployment & Operations',
-        items: ['Cloud Deployment', 'Automated Deployment Setup'],
-    },
-];
+const copy = useCopy();
 </script>
 
 <style scoped>
 .cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 16px;
+    gap: 20px;
 }
 
 .card {
-    padding: 20px 22px 12px;
+    padding: 24px 26px 14px;
     border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
     background: rgb(var(--v-theme-surface));
+    box-shadow: var(--shadow-card);
 }
 
 .card-title {
@@ -114,7 +76,8 @@ const groups: Group[] = [
 .tag {
     padding: 0 7px;
     border: 1px solid var(--hairline);
-    font-size: 0.6875rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     line-height: 1.7;

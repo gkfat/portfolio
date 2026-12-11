@@ -7,6 +7,6 @@ const error = useError();
 
 // 其他錯誤也重導向到 / (可選)
 if (error.value) {
-    await navigateTo('/', { replace: true });
+    await navigateTo(useLocalePath()('/home'), { replace: true });
 }
 </script>

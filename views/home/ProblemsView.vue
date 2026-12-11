@@ -1,13 +1,11 @@
 <template>
     <div class="problems">
         <section
-            v-for="(item, i) in problems"
+            v-for="(item, i) in copy.problems.items"
             :key="item.title"
-            class="problem"
+            v-reveal="i * 40"
+            class="problem soft-card"
         >
-            <p class="eyebrow text-secondary mb-2">
-                {{ String(i + 1).padStart(2, '0') }}
-            </p>
             <h3 class="text-h6 font-weight-bold mb-2">
                 {{ item.title }}
             </h3>
@@ -15,57 +13,29 @@
                 {{ item.desc }}
             </p>
             <NuxtLink
-                v-if="item.caseLink"
-                :to="item.caseLink"
+                v-if="item.withOrderflowCase"
+                :to="localePath(ORDERFLOW_CASE_PATH)"
                 class="case-link"
             >
-                看案例：{{ item.caseTitle }} →
+                {{ copy.problems.caseLinkPrefix }}{{ copy.problems.orderflowTitle }} →
             </NuxtLink>
         </section>
     </div>
 </template>
 
 <script lang="ts" setup>
-type Problem = {
-    title: string;
-    desc: string;
-    caseLink?: string;
-    caseTitle?: string;
-};
+const ORDERFLOW_CASE_PATH = '/works/2026-business-ops-agent';
 
-const BUSINESS_OPS_AGENT = {
-    caseLink: '/works/2026-business-ops-agent', caseTitle: 'AI 報價需求處理 Agent', 
-};
-
-// 以客戶問題分類，而非技術名稱
-const problems: Problem[] = [
-    {
-        title: 'Workflow Automation',
-        desc: '將重複、跨系統的人工流程轉換成可追蹤的自動化工作流。',
-        ...BUSINESS_OPS_AGENT,
-    },
-    {
-        title: 'AI Agent',
-        desc: '讓 AI 理解任務、呼叫授權工具，並在必要時交由人員確認。',
-        ...BUSINESS_OPS_AGENT,
-    },
-    {
-        title: 'Enterprise Data Integration',
-        desc: '整合 API、資料庫、CRM、ERP、LINE、Email 等既有系統。',
-    },
-    {
-        title: 'Production AI',
-        desc: '提供評估、監控、權限控管、錯誤處理與持續維護。',
-    },
-];
+const copy = useCopy();
+const localePath = useLocalePath();
 </script>
 
 <style scoped>
 .problems {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 16px;
-    padding-top: 16px;
+    gap: 20px;
+    padding-top: 0;
 }
 
 /* 4 項固定 2×2，避免 3+1 的孤行 */
@@ -89,8 +59,6 @@ const problems: Problem[] = [
 }
 
 .problem {
-    padding: 20px 22px;
-    border: 1px solid var(--hairline);
-    background: rgb(var(--v-theme-surface));
+    padding: 24px 26px;
 }
 </style>

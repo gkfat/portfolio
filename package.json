@@ -8,7 +8,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "prepare": "husky install",
-    "cf:build": "pnpm install --frozen-lockfile && pnpm build",
+    "cf:build": "pnpm install --frozen-lockfile && pnpm generate",
     "lint": "eslint . --ext .ts,.js,.vue --fix"
   },
   "engines": {

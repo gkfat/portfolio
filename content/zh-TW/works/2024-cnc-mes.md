@@ -15,9 +15,10 @@ images:
   - /images/works/2024-cnc-mes/3.jpg
 industry: "製造業（CNC 加工）"
 roles:
+  - "需求討論與分析"
   - "程式開發"
 featured:
-  order: 2
+  order: 1
   context: "CNC 加工廠的報價、訂單、採購與現場生產，都需要追蹤到每一張工單。"
   problem: "現場生產進度仰賴人工回報，管理端無法即時掌握每張工單的狀況。"
   outcome: "已實作現場掃描 QR Code 登錄與工單即時追蹤；量化成效尚未量測。"

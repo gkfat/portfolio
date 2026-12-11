@@ -4,7 +4,7 @@
             class="flow-svg"
             viewBox="0 0 722 492"
             role="img"
-            aria-label="售票機角色互動圖：乘客與維運人員操作售票機介面，介面經由 BFF 後端、地端 OSS API 與 WebView 橋接，控制現金機、刷卡機與出票機等硬體"
+            :aria-label="t.ariaLabel"
         >
             <defs>
                 <marker
@@ -25,7 +25,7 @@
 
             <!-- 角色 -->
             <g
-                v-for="actor in actors"
+                v-for="actor in t.actors"
                 :key="actor.title"
             >
                 <rect
@@ -68,12 +68,12 @@
                 x="361"
                 y="199"
             >
-                售票機介面
+                {{ t.ui }}
             </text>
 
             <!-- 介面 ↔ 後端與地端 -->
             <line
-                v-for="service in services"
+                v-for="service in t.services"
                 :key="`edge-${service.title}`"
                 class="edge accent-edge"
                 :class="{ dashed: service.fallback }"
@@ -85,7 +85,7 @@
                 marker-end="url(#tvm-flow-arrow)"
             />
             <g
-                v-for="service in services"
+                v-for="service in t.services"
                 :key="service.title"
             >
                 <rect
@@ -129,60 +129,96 @@
                 x="610"
                 y="455"
             >
-                硬體裝置
+                {{ t.hardware }}
             </text>
         </svg>
 
         <figcaption class="flow-caption">
-            乘客與維運人員只面對同一個介面，資料與硬體由介面背後的服務處理。
+            {{ t.caption }}
         </figcaption>
 
-        <FlowNotes :notes="notes" />
+        <FlowNotes :notes="t.notes" />
     </figure>
 </template>
 
 <script lang="ts" setup>
 import FlowNotes, { type FlowNote } from '~/components/ui/FlowNotes.vue';
 
-const actors = [
-    {
-        title: '乘客',
-        x: 0,
-    }, {
-        title: '維運人員',
-        x: 382,
-    },
-];
+const { locale } = useI18n();
 
-const services = [
-    {
-        title: 'BFF 後端',
-        x: 0,
-        fallback: false,
-    },
-    {
-        title: '地端 OSS API',
-        x: 249,
-        fallback: true,
-    },
-    {
-        title: 'WebView 橋接',
-        x: 498,
-        fallback: false,
-    },
-];
+const zh = {
+    ariaLabel: '售票機角色互動圖：乘客與維運人員操作售票機介面，介面經由 BFF 後端、地端 OSS API 與 WebView 橋接，控制現金機、刷卡機與出票機等硬體',
+    ui: '售票機介面',
+    hardware: '硬體裝置',
+    caption: '乘客與維運人員只面對同一個介面，資料與硬體由介面背後的服務處理。',
+    actors: [
+        {
+            title: '乘客', x: 0,
+        }, {
+            title: '維運人員', x: 382,
+        },
+    ],
+    services: [
+        {
+            title: 'BFF 後端', x: 0, fallback: false,
+        },
+        {
+            title: '地端 OSS API', x: 249, fallback: true,
+        },
+        {
+            title: 'WebView 橋接', x: 498, fallback: false,
+        },
+    ],
+    notes: [
+        {
+            points: [
+                '乘客：在觸控螢幕上購票或取票，也可用語音操作',
+                '維運人員：切換機器模式（正常、測試、維修）',
+                'BFF 後端：提供線上購票、取票與語音分析',
+                '地端 OSS API（虛線）：BFF 無法連線時，改由地端完成離線購票',
+                'WebView 橋接：由介面控制現金機、刷卡機、出票機等硬體',
+            ],
+        },
+    ] as FlowNote[],
+};
 
-const notes: FlowNote[] = [
-    {
-        points: [
-            '乘客：在觸控螢幕上購票或取票，也可用語音操作',
-            '維運人員：切換機器模式（正常、測試、維修）',
-            'BFF 後端：提供線上購票、取票與語音分析',
-            '地端 OSS API（虛線）：BFF 無法連線時，改由地端完成離線購票',
-            'WebView 橋接：由介面控制現金機、刷卡機、出票機等硬體',
-        ],
-    },
-];
+const en: typeof zh = {
+    ariaLabel: 'Actor diagram of the ticket vending machine: passengers and operators use the machine UI, which controls hardware such as the cash unit, card reader and ticket printer through the BFF backend, the on-premises OSS API and a WebView bridge',
+    ui: 'Ticket machine UI',
+    hardware: 'Hardware',
+    caption: 'Passengers and operators only deal with one interface; data and hardware are handled by the services behind it.',
+    actors: [
+        {
+            title: 'Passenger', x: 0,
+        }, {
+            title: 'Operator', x: 382,
+        },
+    ],
+    services: [
+        {
+            title: 'BFF backend', x: 0, fallback: false,
+        },
+        {
+            title: 'On-prem OSS API', x: 249, fallback: true,
+        },
+        {
+            title: 'WebView bridge', x: 498, fallback: false,
+        },
+    ],
+    notes: [
+        {
+            points: [
+                'Passengers: buy or collect tickets on the touchscreen, or by voice',
+                'Operators: switch machine mode (normal, test, maintenance)',
+                'BFF backend: provides online purchase, ticket collection and voice analysis',
+                'On-prem OSS API (dashed): when the BFF is unreachable, offline purchase is completed locally',
+                'WebView bridge: lets the UI control hardware such as the cash unit, card reader and ticket printer',
+            ],
+        },
+    ],
+};
+
+const t = computed(() => (locale.value === 'en' ? en : zh));
 </script>
 
 <style scoped>

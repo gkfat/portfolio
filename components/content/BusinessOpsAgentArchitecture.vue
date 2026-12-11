@@ -4,7 +4,7 @@
             class="flow-svg"
             viewBox="0 0 722 392"
             role="img"
-            aria-label="系統架構：業務與主管透過瀏覽器使用審核後台，詢價信件經 Webhook 進入 API；部署在 Vercel 的 Nuxt 4 包含審核後台與 Nitro API，API 呼叫 OpenAI 做結構化擷取，並讀寫 Neon 上的 PostgreSQL"
+            :aria-label="t.ariaLabel"
         >
             <defs>
                 <marker
@@ -37,14 +37,14 @@
                 x="75"
                 y="78"
             >
-                業務／主管
+                {{ t.users }}
             </text>
             <text
                 class="node-sub"
                 x="75"
                 y="102"
             >
-                瀏覽器
+                {{ t.browser }}
             </text>
 
             <rect
@@ -60,14 +60,14 @@
                 x="75"
                 y="260"
             >
-                詢價信件
+                {{ t.mail }}
             </text>
             <text
                 class="node-sub"
                 x="75"
                 y="284"
             >
-                Webhook／表單
+                {{ t.mailSub }}
             </text>
 
             <!-- 中：Nuxt on Vercel -->
@@ -100,7 +100,7 @@
                 x="224"
                 y="80"
             >
-                審核後台
+                {{ t.workbench }}
             </text>
             <text
                 class="inner-sub"
@@ -126,7 +126,7 @@
                 API · Nitro
             </text>
             <text
-                v-for="(module, i) in modules"
+                v-for="(module, i) in t.modules"
                 :key="module"
                 class="module"
                 x="224"
@@ -186,7 +186,7 @@
                 x="641"
                 y="300"
             >
-                需求 · 報價 · 歷程
+                {{ t.dbSub }}
             </text>
 
             <!-- 連線 -->
@@ -231,41 +231,102 @@
         </svg>
 
         <figcaption class="flow-caption">
-            單一 Nuxt 專案同時提供審核後台與 API；擷取交給 OpenAI，所有狀態與歷程存在 PostgreSQL。
+            {{ t.caption }}
         </figcaption>
-        <FlowNotes :notes="notes" />
+        <FlowNotes :notes="t.notes" />
     </figure>
 </template>
 
 <script lang="ts" setup>
 import FlowNotes, { type FlowNote } from '~/components/ui/FlowNotes.vue';
 
-const modules = [
-    '權限與客戶歸屬',
-    '擷取與格式驗證',
-    '業務規則（可設定）',
-    '核准與報價單',
-    'Audit Log',
-];
+const { locale } = useI18n();
 
-const notes: FlowNote[] = [
-    {
-        title: '審核後台',
-        points: ['依身分顯示可做的操作：業務修正自己客戶的需求，主管核准、指派客戶、調整規則', '簽核欄呈現每一關的處理狀態'],
-    },
-    {
-        title: 'API',
-        points: [
-            '所有權限在伺服器端檢查；讀不到別人客戶的單（404），越權操作回 403 並記錄',
-            '狀態轉換帶前置狀態條件，併發時不互相覆蓋',
-            '外部 API 有逾時與有限次數重試，最終失敗可手動重試',
-        ],
-    },
-    {
-        title: 'PostgreSQL',
-        points: ['來源訊息 ID、每筆需求的報價單、客戶 Email 皆有唯一性約束', '規則設定以版本號防止同時修改互相覆蓋'],
-    },
-];
+const zh = {
+    ariaLabel: '系統架構：業務與主管透過瀏覽器使用詢價工作台，詢價信件經 Webhook 或人工建單進入 API；部署在 Vercel 的 Nuxt 4 包含詢價工作台與 Nitro API，API 呼叫 OpenAI 做結構化擷取與唯讀的背景簡報，並讀寫 Neon 上的 PostgreSQL',
+    users: '業務／主管',
+    browser: '瀏覽器',
+    mail: '詢價信件',
+    mailSub: 'Webhook／人工建單',
+    workbench: '詢價工作台',
+    dbSub: '需求 · 報價 · 歷程',
+    caption: '單一 Nuxt 專案同時提供詢價工作台與 API；擷取與背景簡報交給 OpenAI，所有狀態與歷程存在 PostgreSQL。',
+    modules: [
+        '權限與客戶歸屬',
+        '擷取與格式驗證',
+        '產品匹配與歷史價格',
+        '業務規則與缺漏（可設定）',
+        '報價草稿、核准與通知',
+        'Audit Log',
+    ],
+    notes: [
+        {
+            title: '詢價工作台',
+            points: ['依身分顯示可做的操作：業務確認推測值與產品匹配、建立報價草稿，主管核准、指派負責業務、調整規則', '詳情頁分原始需求、AI 整理、業務處理三欄，點欄位可對照原文'],
+        },
+        {
+            title: 'API',
+            points: [
+                '所有權限在伺服器端檢查；讀不到別人客戶的單（404），越權操作回 403 並記錄',
+                '狀態轉換帶前置狀態條件，併發時不互相覆蓋',
+                '外部 API 有逾時與有限次數重試，最終失敗可手動重試',
+                'AI 背景簡報只能呼叫三個綁定該詢價的唯讀工具，不寫入任何資料',
+            ],
+        },
+        {
+            title: 'PostgreSQL',
+            points: [
+                '來源 ID、每筆詢價的報價單、聯絡窗口 Email 皆有唯一性約束',
+                '報價草稿、規則設定以版本號防止同時修改互相覆蓋',
+                '狀態機以 TLA+ 模型驗證',
+            ],
+        },
+    ] as FlowNote[],
+};
+
+const en: typeof zh = {
+    ariaLabel: 'System architecture: sales and managers use the RFQ workbench in a browser; inquiry emails enter the API through a webhook or manual entry; the Nuxt 4 app on Vercel contains the workbench and the Nitro API, which calls OpenAI for structured extraction and a read-only background briefing, and reads and writes PostgreSQL on Neon',
+    users: 'Sales / Manager',
+    browser: 'Browser',
+    mail: 'RFQ emails',
+    mailSub: 'Webhook / manual entry',
+    workbench: 'RFQ workbench',
+    dbSub: 'Requests · quotes · history',
+    caption: 'A single Nuxt project provides both the RFQ workbench and the API; extraction and the background briefing go to OpenAI, and all state and history live in PostgreSQL.',
+    modules: [
+        'Permissions and customer ownership',
+        'Extraction and format validation',
+        'Product matching and price history',
+        'Business rules and gaps (configurable)',
+        'Quote drafts, approval and notifications',
+        'Audit Log',
+    ],
+    notes: [
+        {
+            title: 'RFQ workbench',
+            points: ['Shows actions by role: sales confirm inferred values and product matches and create quote drafts; managers approve, assign owners and adjust rules', 'The detail page has three columns — original request, AI summary and sales handling — and clicking a field shows the source text'],
+        },
+        {
+            title: 'API',
+            points: [
+                'All permissions are checked on the server; other customers’ requests cannot be read (404), and unauthorized actions return 403 and are logged',
+                'State transitions carry preconditions, so concurrent updates do not overwrite each other',
+                'External API calls have timeouts and a limited number of retries, and a final failure can be retried manually',
+                'The AI background briefing can only call three read-only tools bound to that inquiry, and never writes any data',
+            ],
+        },
+        {
+            title: 'PostgreSQL',
+            points: [
+                'Source ID, the quotation per inquiry and the contact email are all protected by uniqueness constraints',
+                'Quote drafts and rule settings use version numbers to stop concurrent edits from overwriting each other',
+                'The state machine is verified with a TLA+ model',
+            ],
+        },
+    ],
+};
+
+const t = computed(() => (locale.value === 'en' ? en : zh));
 </script>
 
 <style scoped>

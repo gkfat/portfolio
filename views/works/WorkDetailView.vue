@@ -1,5 +1,5 @@
 <template>
-    <section :style="{ paddingTop: smAndUp ? '140px' : '100px', paddingBottom: '96px' }">
+    <section class="work-detail">
         <v-container :max-width="1200" class="mx-auto px-6 px-md-16">
             <v-row no-gutters>
                 <!-- 左側 meta（3 欄） -->
@@ -12,17 +12,17 @@
                         <v-btn
                             variant="text"
                             color="primary"
-                            to="/works"
+                            :to="localePath('/works')"
                             prepend-icon="mdi-arrow-left"
                             class="text-none px-0 mb-6"
                             :ripple="false"
                         >
-                            All Works
+                            {{ copy.works.detail.back }}
                         </v-btn>
 
                         <template v-if="typeLabel">
                             <p class="eyebrow text-lightgrey mb-1">
-                                Project Type
+                                {{ copy.works.detail.projectType }}
                             </p>
                             <p class="text-body-1 mb-5">
                                 {{ typeLabel }}
@@ -30,7 +30,7 @@
                         </template>
 
                         <p class="eyebrow text-lightgrey mb-1">
-                            {{ work.period ? 'Period' : 'Year' }}
+                            {{ work.period ? copy.works.detail.period : copy.works.detail.year }}
                         </p>
                         <p class="text-body-1 mb-5">
                             {{ work.period ?? work.year }}
@@ -38,7 +38,7 @@
 
                         <template v-if="work.industry">
                             <p class="eyebrow text-lightgrey mb-1">
-                                Industry
+                                {{ copy.works.detail.industry }}
                             </p>
                             <p class="text-body-2 mb-5">
                                 {{ work.industry }}
@@ -47,7 +47,7 @@
 
                         <template v-if="work.roles?.length">
                             <p class="eyebrow text-lightgrey mb-1">
-                                My Role
+                                {{ copy.works.detail.role }}
                             </p>
                             <p class="text-body-2 mb-5">
                                 {{ work.roles.join(' · ') }}
@@ -55,7 +55,7 @@
                         </template>
 
                         <p class="eyebrow text-lightgrey mb-1">
-                            Built with
+                            {{ copy.works.detail.builtWith }}
                         </p>
                         <p class="text-body-2 mb-5">
                             {{ work.tech.join(' · ') }}
@@ -69,10 +69,9 @@
                                 :href="work.url"
                                 target="_blank"
                                 color="primary"
-                                rounded="0"
                                 class="text-none justify-start"
                             >
-                                Website
+                                {{ copy.works.detail.website }}
                             </v-btn>
                             <v-btn
                                 v-if="work.github"
@@ -81,10 +80,9 @@
                                 :href="work.github"
                                 target="_blank"
                                 color="primary"
-                                rounded="0"
                                 class="text-none justify-start"
                             >
-                                GitHub
+                                {{ copy.works.detail.github }}
                             </v-btn>
                         </div>
                     </div>
@@ -110,7 +108,7 @@
                     <!-- Related Works -->
                     <div v-if="relatedWorks?.length" class="mt-16">
                         <p class="eyebrow text-secondary mb-4">
-                            Related Works
+                            {{ copy.works.detail.related }}
                         </p>
                         <v-row>
                             <v-col
@@ -131,20 +129,22 @@
 </template>
 
 <script setup lang="ts">
-import { useDisplay } from 'vuetify';
 import MDContentRenderer from '~/components/ui/MDContentRenderer.vue';
 import WorkCard from '~/components/ui/WorkCard.vue';
 import type { Work } from '~/types';
 
 const props = defineProps<{ work: Work }>();
 
-const { smAndUp } = useDisplay();
+const copy = useCopy();
+const localePath = useLocalePath();
 
-const typeLabel = computed(() => getWorkTypeLabel(props.work.type));
+const typeLabel = computed(() => (props.work.type ? copy.value.cases.workTypes[props.work.type] : undefined));
 
 // Query related works based on related_works slugs
-const { data: allWorks } = await useAsyncData('all-works-for-related', () =>
-    queryContent<Work>('/works').find(),
+const { locale } = useI18n();
+
+const { data: allWorks } = await useAsyncData(`all-works-for-related-${locale.value}`, () =>
+    queryContent<Work>('/works').where({ _locale: locale.value }).find(),
 );
 
 const relatedWorks = computed(() => {
@@ -157,6 +157,17 @@ const relatedWorks = computed(() => {
 </script>
 
 <style scoped>
+.work-detail {
+    padding-top: 100px;
+    padding-bottom: 96px;
+}
+
+@media (min-width: 600px) {
+    .work-detail {
+        padding-top: 140px;
+    }
+}
+
 @media (min-width: 960px) {
     .meta-sticky {
         position: sticky;

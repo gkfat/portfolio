@@ -3,7 +3,7 @@
 
     <!-- Image Gallery -->
     <section v-if="images?.length" class="mt-16">
-        <h2 class="eyebrow text-secondary rule-top pt-4 mb-5">圖片列表</h2>
+        <h2 class="eyebrow text-secondary rule-top pt-4 mb-5">{{ copy.ui.imagesHeading }}</h2>
         <ImageGallery :images="images" :work-title="content.title"/>
     </section>
 </template>
@@ -18,5 +18,6 @@ const props = defineProps<{
     }
 }>();
 
+const copy = useCopy();
 const images = computed(() => props.content.images);
 </script>

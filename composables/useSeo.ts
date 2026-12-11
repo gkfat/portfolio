@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { siteConfig } from '~/config/config';
+import {
+    contactInfo, siteConfig, 
+} from '~/config/config';
 import { seoI18n } from '~/seo/i18n';
 import { pageSeoMap } from '~/seo/pages';
 
@@ -17,18 +19,22 @@ interface SeoOptions {
 
 export function useSeo(options: SeoOptions = {}) {
     const route = useRoute();
-    const locale = useState<SeoLocale>('locale', () => 'zh-TW');
+    const { locale: currentLocale } = useI18n();
+    const locale = computed<SeoLocale>(() => (currentLocale.value in seoI18n ? currentLocale.value as SeoLocale : 'zh-TW'));
+
+    // 語系前綴（/en）不參與頁面對應
+    const barePath = route.path.replace(/^\/en(?=\/|$)/, '') || '/';
 
     // 獲取 SEO key，支援動態路由
     const getSeoKey = (): SeoKey => {
         if (options.key) return options.key;
         
         // 靜態頁面路由對應
-        const staticKey = pageSeoMap[route.path as keyof typeof pageSeoMap];
+        const staticKey = pageSeoMap[barePath as keyof typeof pageSeoMap];
         if (staticKey) return staticKey;
         
         // 動態路由處理
-        if (route.path.startsWith('/works/') && route.path !== '/works') {
+        if (barePath.startsWith('/works/') && barePath !== '/works') {
             return 'work'; // 單一作品頁面
         }
         
@@ -84,7 +90,8 @@ export function useSeo(options: SeoOptions = {}) {
     const title = options.title ?? seoData?.title ?? siteConfig.siteName;
     const description = options.description ?? seoData?.description ?? '';
     const keywords = options.keywords ?? seoData?.keywords ?? '';
-    const image = options.image ?? seoData?.image ?? siteConfig.defaultImage;
+    const localeImage = locale.value === 'zh-TW' ? siteConfig.defaultImageZh : siteConfig.defaultImage;
+    const image = options.image ?? seoData?.image ?? localeImage;
     
     // 確保圖片 URL 是完整的
     const fullImageUrl = image?.startsWith('http') ? image : `${siteConfig.domain}${image}`;
@@ -148,6 +155,46 @@ export function useSeo(options: SeoOptions = {}) {
             },
         ],
     });
+
+    // 結構化資料：首頁為 ProfessionalService，案例頁為 CreativeWork（皆帶 inLanguage）
+    const inLanguage = locale.value === 'zh-TW' ? 'zh-TW' : 'en-US';
+    if (seoKey === 'home') {
+        useSchemaOrg([
+            {
+                '@type': 'ProfessionalService',
+                '@id': `${siteConfig.domain}/#service`,
+                name: siteConfig.siteName,
+                description,
+                url: `${siteConfig.domain}${route.path}`,
+                image: fullImageUrl,
+                inLanguage,
+                areaServed: 'Worldwide',
+                address: {
+                    '@type': 'PostalAddress', addressCountry: 'TW', 
+                },
+                email: contactInfo.email,
+                sameAs: Object.values(contactInfo.socialLinks).map((link) => link.url),
+            },
+        ]);
+    }
+    if (seoKey === 'work' && options.contentData) {
+        const work = options.contentData;
+        useSchemaOrg([
+            {
+                '@type': 'CreativeWork',
+                name: work.title,
+                description: work.description,
+                url: `${siteConfig.domain}${route.path}`,
+                image: fullImageUrl,
+                inLanguage,
+                dateCreated: work.year ? String(work.year) : undefined,
+                keywords: Array.isArray(work.tech) ? work.tech.join(', ') : undefined,
+                author: {
+                    '@type': 'Person', name: siteConfig.siteName, 
+                },
+            },
+        ]);
+    }
 
     // 返回最終的 SEO 資料，方便調試
     return {

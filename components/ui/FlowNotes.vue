@@ -23,7 +23,7 @@
                 v-if="note.value"
                 class="note-value"
             >
-                <span class="note-value-label">價值</span>{{ note.value }}
+                <span class="note-value-label">{{ copy.ui.noteValue }}</span>{{ note.value }}
             </p>
         </section>
     </div>
@@ -39,6 +39,8 @@ export type FlowNote = {
 
 <script lang="ts" setup>
 defineProps<{ notes: FlowNote[] }>();
+
+const copy = useCopy();
 </script>
 
 <style scoped>

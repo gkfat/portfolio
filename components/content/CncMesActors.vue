@@ -4,7 +4,7 @@
             class="flow-svg"
             viewBox="0 0 722 492"
             role="img"
-            aria-label="CNC MES 角色互動圖：管理人員使用管理後台，現場作業員使用現場工站，兩者經由後端服務存取同一份資料，後端服務並與 CNC 機台互動；報價單、出貨單與採購單提供給客戶與供應商"
+            :aria-label="t.ariaLabel"
         >
             <defs>
                 <marker
@@ -25,7 +25,7 @@
 
             <!-- 角色 -->
             <g
-                v-for="actor in actors"
+                v-for="actor in t.actors"
                 :key="actor.title"
             >
                 <rect
@@ -85,7 +85,7 @@
                 x="267"
                 y="199"
             >
-                管理後台
+                {{ t.admin }}
             </text>
             <rect
                 class="node"
@@ -100,7 +100,7 @@
                 x="641"
                 y="199"
             >
-                現場工站
+                {{ t.station }}
             </text>
 
             <!-- 前端 ↔ 後端 -->
@@ -130,7 +130,7 @@
                 x="361"
                 y="327"
             >
-                後端服務
+                {{ t.backend }}
             </text>
 
             <!-- 後端 ↔ CNC 機台 -->
@@ -156,55 +156,92 @@
                 x="641"
                 y="455"
             >
-                CNC 機台
+                {{ t.machine }}
             </text>
         </svg>
 
         <figcaption class="flow-caption">
-            管理端與現場各用各的入口，資料都存取自同一個後端服務，並由後端與 CNC 機台互動。
+            {{ t.caption }}
         </figcaption>
 
-        <FlowNotes :notes="notes" />
+        <FlowNotes :notes="t.notes" />
     </figure>
 </template>
 
 <script lang="ts" setup>
 import FlowNotes, { type FlowNote } from '~/components/ui/FlowNotes.vue';
 
-const actors = [
-    {
-        title: '客戶',
-        x: 0,
-        external: true,
-    },
-    {
-        title: '供應商',
-        x: 187,
-        external: true,
-    },
-    {
-        title: '管理人員',
-        x: 374,
-        external: false,
-    },
-    {
-        title: '現場作業員',
-        x: 561,
-        external: false,
-    },
-];
+const { locale } = useI18n();
 
-const notes: FlowNote[] = [
-    {
-        points: [
-            '管理人員（業務・管理）：在管理後台處理報價、議價、訂單、採購與對帳',
-            '客戶與供應商：報價單、出貨單與採購單可輸出 PDF，提供給客戶與供應商（虛線）',
-            '現場作業員：在現場工站逐站掃描 QR Code 報工',
-            '加工站掃碼會觸發 CNC 機台動工，並回報運轉狀態',
-            '管理後台與現場工站都經由後端服務存取同一份資料',
-        ],
-    },
-];
+const zh = {
+    ariaLabel: 'CNC MES 角色互動圖：管理人員使用管理後台，現場作業員使用現場工站，兩者經由後端服務存取同一份資料，後端服務並與 CNC 機台互動；報價單、出貨單與採購單提供給客戶與供應商',
+    admin: '管理後台',
+    station: '現場工站',
+    backend: '後端服務',
+    machine: 'CNC 機台',
+    caption: '管理端與現場各用各的入口，資料都存取自同一個後端服務，並由後端與 CNC 機台互動。',
+    actors: [
+        {
+            title: '客戶', x: 0, external: true,
+        },
+        {
+            title: '供應商', x: 187, external: true,
+        },
+        {
+            title: '管理人員', x: 374, external: false,
+        },
+        {
+            title: '現場作業員', x: 561, external: false,
+        },
+    ],
+    notes: [
+        {
+            points: [
+                '管理人員（業務・管理）：在管理後台處理報價、議價、訂單、採購與對帳',
+                '客戶與供應商：報價單、出貨單與採購單可輸出 PDF，提供給客戶與供應商（虛線）',
+                '現場作業員：在現場工站逐站掃描 QR Code 報工',
+                '加工站掃碼會觸發 CNC 機台動工，並回報運轉狀態',
+                '管理後台與現場工站都經由後端服務存取同一份資料',
+            ],
+        },
+    ] as FlowNote[],
+};
+
+const en: typeof zh = {
+    ariaLabel: 'CNC MES actor diagram: managers use the admin console and shop-floor operators use the floor station; both reach the same data through the backend service, which also talks to the CNC machines. Quotations, delivery notes and purchase orders go to customers and suppliers',
+    admin: 'Admin console',
+    station: 'Floor station',
+    backend: 'Backend service',
+    machine: 'CNC machine',
+    caption: 'Management and the shop floor each have their own entry point, all backed by one backend service that also talks to the CNC machines.',
+    actors: [
+        {
+            title: 'Customer', x: 0, external: true,
+        },
+        {
+            title: 'Supplier', x: 187, external: true,
+        },
+        {
+            title: 'Manager', x: 374, external: false,
+        },
+        {
+            title: 'Floor operator', x: 561, external: false,
+        },
+    ],
+    notes: [
+        {
+            points: [
+                'Managers (sales and administration): handle quotations, negotiation, orders, purchasing and reconciliation in the admin console',
+                'Customers and suppliers: quotations, delivery notes and purchase orders can be exported as PDF and sent to them (dashed lines)',
+                'Floor operators: scan a QR code at each station to report work',
+                'Scanning at a machining station triggers the CNC machine to start and reports its running status',
+                'The admin console and the floor station both reach the same data through the backend service',
+            ],
+        },
+    ],
+};
+
+const t = computed(() => (locale.value === 'en' ? en : zh));
 </script>
 
 <style scoped>

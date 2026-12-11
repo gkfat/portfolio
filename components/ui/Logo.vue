@@ -13,7 +13,7 @@
             :max-width="40"
             :width="40"
             contain
-            alt="Gk Wang Portfolio Logo"
+            :alt="copy.header.logoAlt"
         />
     </v-btn>
 </template>
@@ -21,9 +21,11 @@
 import { useRouter } from 'vue-router';
 
 const router = useRouter();
+const copy = useCopy();
+const localePath = useLocalePath();
 
 function homeTop() {
-    router.push('/');
+    router.push(localePath('/home'));
 
     window.scrollTo({
         top: 0,

@@ -11,10 +11,10 @@
                 class="pe-md-10"
             >
                 <p class="lead text-primary mb-5">
-                    {{ intro.lead }}
+                    {{ copy.about.lead }}
                 </p>
                 <p class="text-body-1 text-lightgrey mb-0">
-                    {{ intro.background }}
+                    {{ copy.about.background }}
                 </p>
             </v-col>
 
@@ -24,7 +24,7 @@
                 class="mt-8 mt-md-0"
             >
                 <v-img
-                    alt="Gk Wang 個人照片"
+                    :alt="copy.about.avatarAlt"
                     :src="AvatarImg"
                     aspect-ratio="1"
                     cover
@@ -37,14 +37,13 @@
         <!-- 技能 -->
         <section class="mt-10">
             <p class="eyebrow text-secondary rule-top pt-4 mb-4">
-                近期較常使用的技能
+                {{ copy.about.skillsHeading }}
             </p>
             <div class="d-flex flex-wrap ga-2">
                 <v-chip
                     v-for="skill in skills"
                     :key="skill"
                     variant="outlined"
-                    rounded="0"
                 >
                     {{ skill }}
                 </v-chip>
@@ -56,10 +55,7 @@
 <script setup lang="ts">
 import AvatarImg from '~/public/avatar.jpg';
 
-const intro = {
-    lead: '我是 Gk Wang。真正稀缺的能力不再是寫出程式，而是定義問題、設計架構與整合需求。',
-    background: '我從設計、行銷、文案到軟體開發，橫跨產品打造的多個角色，能理解需求、規劃流程、設計系統，也能和不同角色順暢溝通。',
-};
+const copy = useCopy();
 
 const skills = [
     'JavaScript(ES6+)',

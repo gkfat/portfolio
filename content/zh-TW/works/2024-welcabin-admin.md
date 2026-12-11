@@ -1,7 +1,7 @@
 ---
-title: 派車系統（LINE LIFF 預約 × 管理後台）
+title: 無障礙派車接送服務系統整合
 slug: 2024-welcabin-admin
-description: 長照接送派車系統：乘客透過 LINE LIFF 預約，需求單直接串接到管理後台，與內勤電話接單集中調度，消弭資訊落差。
+description: 無障礙派車接送服務系統：乘客透過 LINE LIFF 預約，需求單直接串接到管理後台，與內勤電話接單集中調度，消弭資訊落差。
 tech:
   - Vue
   - TypeScript
@@ -27,7 +27,7 @@ roles:
   - "程式開發"
   - "UI / UX 設計（LINE LIFF 端）"
 featured:
-  order: 3
+  order: 2
   context: "長照接送車行：乘客透過 LINE 自助預約、內勤以電話接單，再集中安排車趟。"
   problem: "預約需求來自多個管道、資訊分散，車行難以集中管控與安排車趟。"
   outcome: "長期合作專案，系統持續擴充（AI 排班、復康訂車、乘客簽到），提供線上 Demo；量化成效尚未量測。"
@@ -42,7 +42,7 @@ featured:
 
 ## Overview
 
-長期合作專案：為長照領域的車行接送開發一套結合 LINE LIFF 與 Admin Web 的派車系統。乘客端用 LINE LIFF 自助預約，車行內勤用管理後台集中調度，兩端共用同一張調度單。
+長期合作專案：為長照領域的車行接送開發一套結合 LINE LIFF 與 Admin Web 的無障礙派車接送服務系統。乘客端用 LINE LIFF 自助預約，車行內勤用管理後台集中調度，兩端共用同一張調度單。
 
 ## Business Problem
 

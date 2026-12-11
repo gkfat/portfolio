@@ -2,7 +2,9 @@
 export const siteConfig = {
     siteName: 'Gk Wang',
     domain: 'https://portfolio-cbf.pages.dev',
+    // 預設 OG 圖依語系（zh-TW 為中文版，其餘為英文版）
     defaultImage: '/og-image.png',
+    defaultImageZh: '/og-image-zh.png',
 } as const;
 
 // 聯絡資訊
@@ -21,24 +23,5 @@ export const contactInfo = {
             name: 'LinkedIn',
             url: 'https://www.linkedin.com/in/gkgkwang',
         },
-    },
-} as const;
-
-// 多語系支援
-export const localeConfig = {
-    defaultLocale: 'zh-TW',
-    supportedLocales: ['zh-TW', 'en'],
-    localeNames: {
-        'zh-TW': '繁體中文',
-        'en': 'English',
-    },
-} as const;
-
-// 內容路径配置
-export const contentPaths = {
-    works: {
-        'zh-TW': '/zh-TW/works',
-        'en': '/en/works',
-        default: '/works',
     },
 } as const;

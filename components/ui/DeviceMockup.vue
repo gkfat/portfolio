@@ -9,7 +9,7 @@
             </div>
             <img
                 :src="desktopSrc"
-                :alt="`${alt} 桌面版畫面`"
+                :alt="copy.ui.desktopAlt.replace('{alt}', alt)"
                 class="device-desktop-img"
                 loading="lazy"
             >
@@ -22,7 +22,7 @@
         >
             <img
                 :src="mobileSrc"
-                :alt="`${alt} 手機版畫面`"
+                :alt="copy.ui.mobileAlt.replace('{alt}', alt)"
                 class="device-mobile-img"
                 loading="lazy"
             >
@@ -36,6 +36,8 @@ defineProps<{
     mobileSrc?: string;
     alt: string;
 }>();
+
+const copy = useCopy();
 </script>
 
 <style scoped>
@@ -47,7 +49,9 @@ defineProps<{
 
 .device-desktop {
     border: 1px solid var(--hairline);
+    border-radius: 12px;
     background: rgb(var(--v-theme-surface));
+    box-shadow: var(--shadow-card);
     overflow: hidden;
 }
 
@@ -81,7 +85,8 @@ defineProps<{
     min-width: 88px;
     border: 4px solid rgb(var(--v-theme-background));
     outline: 1px solid var(--hairline);
-    border-radius: 16px;
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
     background: rgb(var(--v-theme-surface));
     overflow: hidden;
 }

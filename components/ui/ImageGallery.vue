@@ -8,7 +8,7 @@
             <button
                 type="button"
                 class="thumb"
-                :aria-label="`放大檢視：${altFor(0)}`"
+                :aria-label="copy.ui.gallery.zoom.replace('{alt}', altFor(0))"
                 @click="open(0)"
             >
                 <LazyImage
@@ -29,7 +29,7 @@
                 <button
                     type="button"
                     class="thumb"
-                    :aria-label="`放大檢視：${altFor(index)}`"
+                    :aria-label="copy.ui.gallery.zoom.replace('{alt}', altFor(index))"
                     @click="open(index)"
                 >
                     <LazyImage
@@ -44,7 +44,7 @@
             v-model="viewerOpen"
             max-width="1400"
             scrim="black"
-            :aria-label="`${workTitle || '專案'} 截圖預覽`"
+            :aria-label="copy.ui.gallery.previewLabel.replace('{title}', workTitle || copy.ui.gallery.defaultTitle)"
         >
             <div class="viewer">
                 <div class="viewer-bar">
@@ -57,7 +57,7 @@
                         icon="mdi-close"
                         variant="text"
                         color="white"
-                        aria-label="關閉預覽"
+                        :aria-label="copy.ui.gallery.close"
                         @click="viewerOpen = false"
                     />
                 </div>
@@ -69,7 +69,7 @@
                         icon="mdi-chevron-left"
                         variant="tonal"
                         color="white"
-                        aria-label="上一張"
+                        :aria-label="copy.ui.gallery.prev"
                         @click="step(-1)"
                     />
                     <img
@@ -83,7 +83,7 @@
                         icon="mdi-chevron-right"
                         variant="tonal"
                         color="white"
-                        aria-label="下一張"
+                        :aria-label="copy.ui.gallery.next"
                         @click="step(1)"
                     />
                 </div>
@@ -100,13 +100,18 @@ const props = defineProps<{
     workTitle?: string  // 用於生成 alt 文字
 }>();
 
+const copy = useCopy();
+
 const viewerOpen = ref(false);
 const current = ref(0);
 
 function altFor(index: number): string {
-    const title = props.workTitle || '專案';
+    const { gallery } = copy.value.ui;
+    const title = props.workTitle || gallery.defaultTitle;
 
-    return props.images.length === 1 ? `${title} 截圖` : `${title} 截圖 ${index + 1}`;
+    return props.images.length === 1
+        ? gallery.screenshot.replace('{title}', title)
+        : gallery.screenshotN.replace('{title}', title).replace('{index}', String(index + 1));
 }
 
 function open(index: number): void {

@@ -1,16 +1,50 @@
 :root {
-    --hairline: rgba(59, 56, 53, 0.18);
+    --hairline: rgba(46, 43, 40, 0.14);
+    --font-sans: 'Inter', 'Noto Sans TC', sans-serif;
+    --radius-card: 16px;
+    --radius-control: 10px;
+    --shadow-card: 0 1px 2px rgba(46, 43, 40, 0.04), 0 8px 24px rgba(46, 43, 40, 0.06);
+    --shadow-card-hover: 0 2px 4px rgba(46, 43, 40, 0.06), 0 14px 32px rgba(46, 43, 40, 0.1);
 }
 
 .v-theme--dark {
     --hairline: rgba(232, 226, 216, 0.14);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 14px 32px rgba(0, 0, 0, 0.35);
 }
 
-* {
-    font-family: 'Inter', 'Noto Sans TC', sans-serif !important;
+// 內文：中文 17px / 行高 1.8（Vuetify 的 text-* 工具類另行覆寫）
+.v-application {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.8;
 }
 
-// Editorial / Swiss 共用樣式
+// Vuetify 的 text-h* / text-body-* 會把字體重設為 Roboto，這裡統一拉回全站字體
+.v-application [class*='text-h'],
+.v-application [class*='text-body'],
+.v-application [class*='text-subtitle'],
+.v-application .text-caption {
+    font-family: var(--font-sans) !important;
+}
+
+// 次要文字最小 15px，避免 14px 以下的灰色小字
+.v-application .text-body-2 {
+    font-size: 0.9375rem !important;
+    line-height: 1.7 !important;
+}
+
+.v-application .text-caption {
+    font-size: 0.8125rem !important;
+}
+
+// 按鈕：非 icon 一律 10px 圓角
+.v-btn:not(.v-btn--icon):not(.v-btn--fab) {
+    border-radius: var(--radius-control);
+    letter-spacing: 0;
+}
+
+// 共用樣式
 .rule-top {
     border-top: 1px solid var(--hairline);
 }
@@ -22,7 +56,7 @@
 .eyebrow {
     font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
@@ -30,5 +64,55 @@
     font-size: clamp(2.25rem, 6vw, 4.25rem);
     font-weight: 700;
     letter-spacing: -0.03em;
-    line-height: 1.08;
+    line-height: 1.12;
+}
+
+// 柔和卡片：白底、16px 圓角、淡陰影
+.soft-card {
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+    background: rgb(var(--v-theme-surface));
+    box-shadow: var(--shadow-card);
+}
+
+// 區塊標題：中文大標 + 英文灰色副標
+.section-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+}
+
+.section-subtitle {
+    color: rgb(var(--v-theme-lightgrey));
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+// 捲動進場：只淡入上移，尊重 prefers-reduced-motion（見 plugins/reveal.client.ts）
+.reveal-pending {
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+.reveal-active {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-pending {
+        opacity: 1;
+        transform: none;
+    }
+
+    .reveal-active {
+        transition: none;
+    }
+}
+
+:focus-visible {
+    outline: 2px solid rgb(var(--v-theme-secondary));
+    outline-offset: 2px;
 }

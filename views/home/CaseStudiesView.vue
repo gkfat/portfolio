@@ -1,72 +1,87 @@
 <template>
-    <div>
-        <v-row
-            v-for="(work, i) in caseStudies"
+    <div class="cases">
+        <article
+            v-for="work in caseStudies"
             :key="work.slug"
-            no-gutters
-            class="py-10 align-center"
-            :class="{ 'rule-top': i > 0 }"
+            v-reveal="0"
+            class="case soft-card"
         >
-            <v-col
-                cols="12"
-                md="5"
-                class="pe-md-10 mb-8 mb-md-0"
-            >
-                <p class="eyebrow text-secondary mb-2">
-                    {{ getWorkTypeLabel(work.type) }}<template v-if="work.industry">
-                        · {{ work.industry }}
-                    </template>
-                </p>
-                <h3 class="text-h5 font-weight-bold mb-5">
-                    {{ work.title }}
-                </h3>
-                <dl class="mb-6">
-                    <template
-                        v-for="field in cardFields"
-                        :key="field.label"
-                    >
-                        <dt class="eyebrow text-secondary mb-1">
-                            {{ field.label }}
-                        </dt>
-                        <dd class="text-body-2 mb-4">
-                            {{ formatField(work.featured, field.key) }}
-                        </dd>
-                    </template>
-                </dl>
-                <v-btn
-                    :to="`/works/${work.slug}`"
-                    variant="outlined"
-                    rounded="0"
-                    class="text-none"
-                    append-icon="mdi-arrow-right"
+            <v-row no-gutters class="align-center">
+                <v-col
+                    cols="12"
+                    md="5"
+                    class="pe-md-10 mb-8 mb-md-0"
                 >
-                    查看案例詳情
-                </v-btn>
-            </v-col>
+                    <p class="eyebrow text-secondary mb-3">
+                        {{ workTypeLabel(work.type) }}<template v-if="work.industry">
+                            · {{ work.industry }}
+                        </template>
+                    </p>
+                    <h3 class="case-title">
+                        {{ splitTitle(work.title).main }}
+                    </h3>
+                    <p
+                        v-if="splitTitle(work.title).sub"
+                        class="case-subtitle"
+                    >
+                        {{ splitTitle(work.title).sub }}
+                    </p>
+                    <dl class="case-facts">
+                        <dt>{{ copy.cases.problem }}</dt>
+                        <dd>{{ work.featured.problem }}</dd>
+                        <template v-if="work.roles?.length">
+                            <dt>{{ copy.cases.role }}</dt>
+                            <dd>{{ work.roles.join(' · ') }}</dd>
+                        </template>
+                        <dt>{{ copy.cases.outcome }}</dt>
+                        <dd>{{ work.featured.outcome }}</dd>
+                    </dl>
+                    <div class="d-flex flex-wrap ga-2 mb-7">
+                        <v-chip
+                            v-for="capability in work.featured.capabilities.slice(0, 3)"
+                            :key="capability"
+                            size="small"
+                            variant="tonal"
+                            color="secondary"
+                            label
+                        >
+                            {{ capability }}
+                        </v-chip>
+                    </div>
+                    <v-btn
+                        :to="localePath(`/works/${work.slug}`)"
+                        variant="outlined"
+                        color="primary"
+                        class="text-none"
+                        append-icon="mdi-arrow-right"
+                    >
+                        {{ copy.cases.detailButton }}
+                    </v-btn>
+                </v-col>
 
-            <v-col
-                cols="12"
-                md="7"
-            >
-                <DeviceMockup
-                    :desktop-src="work.featured.mockup.desktop"
-                    :mobile-src="work.featured.mockup.mobile"
-                    :alt="work.title"
-                />
-            </v-col>
-        </v-row>
+                <v-col
+                    cols="12"
+                    md="7"
+                >
+                    <DeviceMockup
+                        :desktop-src="work.featured.mockup.desktop"
+                        :mobile-src="work.featured.mockup.mobile"
+                        :alt="work.title"
+                    />
+                </v-col>
+            </v-row>
+        </article>
 
-        <div class="rule-top pt-8">
+        <div class="text-center pt-4">
             <v-btn
-                to="/works"
+                :to="localePath('/works')"
                 color="primary"
                 size="large"
                 variant="outlined"
-                rounded="0"
                 class="text-none"
                 append-icon="mdi-arrow-right"
             >
-                查看所有作品
+                {{ copy.cases.allButton }}
             </v-btn>
         </div>
     </div>
@@ -75,50 +90,35 @@
 <script lang="ts" setup>
 import DeviceMockup from '~/components/ui/DeviceMockup.vue';
 import type {
-    FeaturedCase, Work,
+    FeaturedCase, Work, WorkType,
 } from '~/types';
 
 type FeaturedWork = Work & { featured: FeaturedCase };
 
-type CardFieldKey = 'context' | 'problem' | 'outcome' | 'capabilities';
+const copy = useCopy();
+const localePath = useLocalePath();
 
-type CardField = {
-    label: string;
-    key: CardFieldKey;
-};
+const workTypeLabel = (type?: WorkType): string | undefined => (type ? copy.value.cases.workTypes[type] : undefined);
 
-// 卡片指標：業務情境、解決的問題、主要成果或驗證狀態、核心能力
-const cardFields: CardField[] = [
-    {
-        label: '業務情境',
-        key: 'context',
-    },
-    {
-        label: '解決的問題',
-        key: 'problem',
-    },
-    {
-        label: '成果與驗證狀態',
-        key: 'outcome',
-    },
-    {
-        label: '核心能力',
-        key: 'capabilities',
-    },
-];
+// 「主標：副標」（英文為「Main: sub」）拆成主標與灰色副標；沒有冒號就只有主標
+const splitTitle = (title: string): { main: string; sub?: string } => {
+    const match = /^(.+?)(?:：|:\s)(.+)$/.exec(title);
 
-const formatField = (featured: FeaturedCase, key: CardFieldKey): string => {
-    const value = featured[key];
-
-    return Array.isArray(value) ? value.join(' · ') : value;
+    return match ? {
+        main: match[1], sub: match[2],
+    } : { main: title };
 };
 
 const isFeaturedWork = (work: Work): work is FeaturedWork => Boolean(work.featured);
 
 // 首頁案例由各作品 front matter 的 featured 欄位決定，依 featured.order 排序
-const { data: caseStudies } = await useAsyncData('featured-case-studies', async () => {
+const { locale } = useI18n();
+
+const { data: caseStudies } = await useAsyncData(`featured-case-studies-${locale.value}`, async () => {
     const works = await queryContent<Work>('/works')
-        .where({ featured: { $exists: true } })
+        .where({
+            _locale: locale.value, featured: { $exists: true },
+        })
         .find();
 
     return works
@@ -126,3 +126,51 @@ const { data: caseStudies } = await useAsyncData('featured-case-studies', async 
         .sort((a, b) => a.featured.order - b.featured.order);
 });
 </script>
+
+<style scoped>
+.cases {
+    display: grid;
+    gap: 32px;
+}
+
+.case {
+    padding: 28px;
+}
+
+@media (min-width: 960px) {
+    .case {
+        padding: 40px;
+    }
+}
+
+.case-title {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.case-subtitle {
+    margin: 4px 0 0;
+    color: rgb(var(--v-theme-lightgrey));
+    font-size: 1.0625rem;
+    font-weight: 500;
+}
+
+.case-facts {
+    margin: 18px 0 20px;
+}
+
+.case-facts dt {
+    color: rgb(var(--v-theme-secondary));
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.case-facts dd {
+    margin: 2px 0 12px;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+}
+</style>

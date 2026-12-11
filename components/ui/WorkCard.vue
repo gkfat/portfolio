@@ -5,11 +5,12 @@
                 v-bind="props"
                 class="h-100 pa-5 d-flex flex-column"
                 color="surface"
-                rounded="0"
+                rounded="xl"
                 variant="flat"
                 :style="{
                     border: `1px solid ${isHovering ? 'rgb(var(--v-theme-secondary))' : 'var(--hairline)'}`,
-                    transition: 'border-color 0.2s',
+                    boxShadow: isHovering ? 'var(--shadow-card-hover)' : 'var(--shadow-card)',
+                    transition: 'border-color 0.2s, box-shadow 0.2s',
                 }"
             >
                 <div class="card-head d-flex align-center mb-4">
@@ -37,12 +38,12 @@
                         size="small"
                         :href="work.url"
                         :ripple="false"
-                        :aria-label="`${work.title} 網站`"
+                        :aria-label="`${work.title} ${copy.works.websiteAria}`"
                     />
                 </div>
 
                 <NuxtLink
-                    :to="`/works/${work.slug}`"
+                    :to="localePath(`/works/${work.slug}`)"
                     class="text-decoration-none"
                 >
                     <h3
@@ -69,7 +70,10 @@ const cardProps = defineProps<{
     work: Work
 }>();
 
-const typeLabel = computed(() => getWorkTypeLabel(cardProps.work.type));
+const copy = useCopy();
+const localePath = useLocalePath();
+
+const typeLabel = computed(() => (cardProps.work.type ? copy.value.cases.workTypes[cardProps.work.type] : undefined));
 </script>
 
 <style scoped>

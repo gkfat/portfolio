@@ -7,10 +7,18 @@
 <script setup lang="ts">
 import { siteConfig } from '~/config/config';
 
+// hreflang / og:locale / <html lang> 依語系輸出（canonical 由 useSeo 設定）
+const localeHead = useLocaleHead({
+    dir: false,
+    seo: true,
+});
+
 // 全域 SEO 設定
-useHead({
+useHead(() => ({
+    htmlAttrs: localeHead.value.htmlAttrs,
     titleTemplate: `%s | ${siteConfig.siteName}`,
     meta: [
+        ...(localeHead.value.meta ?? []),
         {
             name: 'author',
             content: siteConfig.siteName,
@@ -20,20 +28,16 @@ useHead({
             content: 'website',
         },
         {
-            property: 'og:locale',
-            content: 'zh_TW',
-        },
-        {
             name: 'twitter:card',
             content: 'summary_large_image',
         },
     ],
     link: [
-        {
+        ...(localeHead.value.link ?? []), {
             rel: 'icon',
             type: 'image/x-icon',
             href: '/favicon.ico',
         },
     ],
-});
+}));
 </script>

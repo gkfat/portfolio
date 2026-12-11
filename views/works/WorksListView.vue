@@ -17,21 +17,20 @@
 
             <!-- 表頭（桌機） -->
             <v-row
-                v-if="smAndUp"
                 no-gutters
-                class="rule-top py-3"
+                class="rule-top py-3 d-none d-sm-flex"
             >
                 <v-col sm="2" class="eyebrow text-lightgrey">
-                    Year
+                    {{ copy.works.columns.year }}
                 </v-col>
                 <v-col sm="5" class="eyebrow text-lightgrey">
-                    Title
+                    {{ copy.works.columns.title }}
                 </v-col>
                 <v-col sm="4" class="eyebrow text-lightgrey">
-                    Built with
+                    {{ copy.works.columns.builtWith }}
                 </v-col>
                 <v-col sm="1" class="eyebrow text-lightgrey text-right">
-                    Link
+                    {{ copy.works.columns.link }}
                 </v-col>
             </v-row>
 
@@ -50,7 +49,7 @@
                     class="pe-sm-6"
                 >
                     <NuxtLink
-                        :to="`/works/${work.slug}`"
+                        :to="localePath(`/works/${work.slug}`)"
                         class="work-title text-h6 font-weight-bold text-primary text-decoration-none"
                     >
                         {{ work.title }}
@@ -90,7 +89,7 @@
                         size="small"
                         :href="work.url"
                         :ripple="false"
-                        :aria-label="`${work.title} 網站`"
+                        :aria-label="`${work.title} ${copy.works.websiteAria}`"
                     />
                 </v-col>
             </v-row>
@@ -100,32 +99,32 @@
 </template>
 
 <script setup lang="ts">
-import { useDisplay } from 'vuetify';
 import type {
     Work, WorkType,
 } from '~/types';
 
-const { smAndUp } = useDisplay();
+const copy = useCopy();
+const localePath = useLocalePath();
 
-const allTypes: { value: WorkType; label: string }[] = [
+const allTypes = computed<{ value: WorkType; label: string }[]>(() => [
     {
-        value: 'work',
-        label: '合作案例', 
+        value: 'work', label: copy.value.works.filters.work,
     },
     {
-        value: 'poc',
-        label: 'POC', 
+        value: 'poc', label: copy.value.works.filters.poc,
     },
     {
-        value: 'side_project',
-        label: 'Side Projects', 
+        value: 'side_project', label: copy.value.works.filters.side_project,
     },
-];
+]);
 
 const selectedType = ref<WorkType>('work');
 
-const { data: works } = await useAsyncData('works', () =>
+const { locale } = useI18n();
+
+const { data: works } = await useAsyncData(`works-${locale.value}`, () =>
     queryContent<Work>('/works')
+        .where({ _locale: locale.value })
         .sort({ year: -1 })
         .find(),
 );
@@ -134,7 +133,7 @@ const DEFAULT_ORDER = 999;
 
 // 只顯示有作品的類型，避免出現空的篩選分頁（例如尚無 POC 時）
 const types = computed(() =>
-    allTypes.filter(type => (works.value ?? []).some(work => (work.type || 'work') === type.value)),
+    allTypes.value.filter(type => (works.value ?? []).some(work => (work.type || 'work') === type.value)),
 );
 
 // 年份新到舊；同年度依 front matter 的 order（小的在前），未設定者維持原本順序

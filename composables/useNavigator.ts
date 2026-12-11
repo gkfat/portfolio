@@ -5,34 +5,14 @@ export function useNavigator() {
     const route = useRoute();
     const router = useRouter();
 
-    // 導航項目配置
-    const navigation: NavigationItem[] = [
-        // 編號與首頁各區塊的 prefix（01.～06.）一致
-        {
-            name: '01. Solutions',
-            anchor: '#solutions',
-        },
-        {
-            name: '02. Cases',
-            anchor: '#cases',
-        },
-        {
-            name: '03. Process',
-            anchor: '#process',
-        },
-        {
-            name: '04. Capabilities',
-            anchor: '#capabilities',
-        },
-        {
-            name: '05. About',
-            anchor: '#about',
-        },
-        {
-            name: '06. Contact',
-            anchor: '#contact',
-        },
-    ];
+    const copy = useCopy();
+    const localePath = useLocalePath();
+
+    // 導航項目配置（錨點固定，名稱依語系）
+    const navigation = computed<NavigationItem[]>(() => copy.value.nav.map(item => ({
+        name: item.label,
+        anchor: item.anchor,
+    })));
 
     // 切換 mobile menu
     const toggleMobileMenu = (which?: boolean) => {
@@ -60,9 +40,11 @@ export function useNavigator() {
         // 立即關閉 mobile drawer
         drawer.value = false;
         
-        if (!route.path.startsWith('/home')) {
+        const homePath = localePath('/home');
+
+        if (!route.path.startsWith(homePath)) {
             // 跳轉到 home 頁面
-            await router.push('/home');
+            await router.push(homePath);
             // 等待 DOM 更新
             await nextTick();
         }

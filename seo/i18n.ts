@@ -1,14 +1,14 @@
 export const seoI18n = {
     'zh-TW': {
         home: {
-            title: '企業 AI 導入與系統整合',
-            description: 'Gk Wang — AI Solutions Engineer。協助企業整合 AI、既有系統與營運流程，打造能投入生產環境的解決方案。Helping businesses integrate AI with existing systems and workflows to ship production-ready solutions.',
-            keywords: 'AI Solutions Engineer, AI Agent, AI 導入, RAG, Workflow Automation, 系統整合, 客製化軟體, 台灣',
+            title: '你的外部 PM + 工程團隊｜AI 導入與系統整合',
+            description: 'Gk Wang — 你的外部 PM + 工程團隊。以 PM 思維拆解需求、以 RD 思維規劃並交付 AI 與系統整合解決方案，做值得信任的長期合作夥伴。Your external PM and engineering team for AI integration and system integration.',
+            keywords: '外部 PM, 外包工程團隊, 需求分析, 專案規劃, AI Solutions Engineer, AI 工作流程, AI 導入, RAG, Workflow Automation, 系統整合, 客製化軟體, 台灣',
         },
         works: {
-            title: '作品集',
+            title: '案例',
             description: '企業系統整合、流程自動化與客製化軟體的實作案例，包含合作案例與 Side Projects',
-            keywords: '作品集, 專案案例, 前端作品, Vue.js 專案, React 開發, Angular 開發',
+            keywords: '案例, 專案案例, 系統整合, 流程自動化, 客製化軟體, Vue.js, Nuxt, TypeScript',
         },
         work: {
             title: '案例說明 - {title}',
@@ -18,9 +18,9 @@ export const seoI18n = {
     },
     en: {
         home: {
-            title: 'AI Integration & Enterprise Systems',
-            description: 'Gk Wang — AI Solutions Engineer. Helping businesses integrate AI with existing systems and workflows to ship production-ready solutions.',
-            keywords: 'AI Solutions Engineer, AI Agent, Workflow Automation, System Integration, Production AI, Taiwan',
+            title: 'Your External PM + Engineering Team',
+            description: 'Gk Wang — your external PM and engineering team. Breaking down complex requirements with a PM mindset, planning and delivering AI and system integration solutions with an engineering mindset, as a long-term partner you can trust.',
+            keywords: 'External PM, Engineering Team, Requirements Analysis, AI Solutions Engineer, AI-assisted Workflow, Workflow Automation, System Integration, Production AI, Taiwan',
         },
         works: {
             title: 'Case Studies',

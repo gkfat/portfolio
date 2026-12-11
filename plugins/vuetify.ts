@@ -14,32 +14,39 @@ export default defineNuxtPlugin({
             : '';
         const ssrClientWidth = /Mobi|Android|iPhone|iPad/i.test(userAgent) ? 390 : 1280;
 
+        // 只在使用者主動切換後才會有 cookie；沒有時一律淺色
+        const themeCookie = useCookie<'light' | 'dark'>('theme', { sameSite: 'lax' });
+        const initialTheme = themeCookie.value === 'dark' ? 'dark' : 'light';
+
         const vuetify = createVuetify({
             components,
             directives,
         
-            // 字體配置
-            defaults: { global: { style: 'font-family: "Inter", "Noto Sans TC", sans-serif;' } },
-    
-            // 主題配置
+            // 全站圓角與字體由 assets/css/index.scss 的 token 統一管理
+            defaults: {
+                global: { style: 'font-family: var(--font-sans);' },
+                VBtn: { elevation: 0 },
+            },
+
+            // 主題配置：預設淺色，使用者切換後以 cookie 記住（SSR 讀得到，不閃爍）
             theme: {
-                defaultTheme: 'dark',
+                defaultTheme: initialTheme,
                 themes: {
-                    // 莫蘭迪配色：低飽和、偏暖灰；token 語意——
-                    // primary = 主文字、secondary = 唯一強調色（灰藍）、lightgrey = 次要文字、
-                    // dark = 稍亮的底（區塊/chip）、white = 前景色
+                    // 暖灰底 + 單一加深的灰藍 accent；token 語意——
+                    // primary = 主文字、secondary = 唯一強調色（主要 CTA、連結、focus）、
+                    // lightgrey = 次要文字、dark = 稍亮的底（區塊/chip）、white = 前景色
                     light: {
                         dark: false,
                         colors: {
-                            white: '#3B3835',
-                            primary: '#3B3835',
-                            secondary: '#5F7A8C',
-                            dark: '#E2DCD3',
-                            lightgrey: '#7A756D',
-                            warning: '#A87068',
-                            background: '#EDE8E1',
-                            surface: '#F6F3EE',
-                            success: '#6F8A6C',
+                            white: '#2E2B28',
+                            primary: '#2E2B28',
+                            secondary: '#2F5F86',
+                            dark: '#E8E2D8',
+                            lightgrey: '#6B665E',
+                            warning: '#A5594F',
+                            background: '#F5F1EA',
+                            surface: '#FFFFFF',
+                            success: '#4F7A4C',
                         },
                     },
                     dark: {
@@ -47,9 +54,9 @@ export default defineNuxtPlugin({
                         colors: {
                             white: '#E8E2D8',
                             primary: '#E8E2D8',
-                            secondary: '#8FA7B8',
+                            secondary: '#7FA6C6',
                             dark: '#34322E',
-                            lightgrey: '#A39E93',
+                            lightgrey: '#B5B0A5',
                             warning: '#C4968F',
                             background: '#22211F',
                             surface: '#2B2A27',

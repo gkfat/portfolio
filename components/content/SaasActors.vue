@@ -4,7 +4,7 @@
             class="flow-svg"
             viewBox="0 0 722 492"
             role="img"
-            aria-label="SaaS 會員系統角色互動圖：會員使用 LINE 會員卡，管理員與超級管理員使用管理後台，系統排程直接呼叫 API Server，API Server 存取 Firestore 並與 LINE 平台互動"
+            :aria-label="t.ariaLabel"
         >
             <defs>
                 <marker
@@ -25,7 +25,7 @@
 
             <!-- 角色 -->
             <g
-                v-for="actor in actors"
+                v-for="actor in t.actors"
                 :key="actor.title"
             >
                 <rect
@@ -82,7 +82,7 @@
                 x="80"
                 y="199"
             >
-                會員卡
+                {{ t.card }}
             </text>
             <rect
                 class="node"
@@ -97,7 +97,7 @@
                 x="360"
                 y="199"
             >
-                管理後台
+                {{ t.admin }}
             </text>
 
             <!-- 前端 ↔ 後端 -->
@@ -162,7 +162,7 @@
                 x="80"
                 y="455"
             >
-                LINE 平台
+                {{ t.line }}
             </text>
             <rect
                 class="node"
@@ -182,47 +182,87 @@
         </svg>
 
         <figcaption class="flow-caption">
-            會員與管理端各用各的入口，資料都經由 API Server 存取 Firestore。
+            {{ t.caption }}
         </figcaption>
 
-        <FlowNotes :notes="notes" />
+        <FlowNotes :notes="t.notes" />
     </figure>
 </template>
 
 <script lang="ts" setup>
 import FlowNotes, { type FlowNote } from '~/components/ui/FlowNotes.vue';
 
-const actors = [
-    {
-        title: '會員',
-        x: 0,
-    },
-    {
-        title: '管理員',
-        x: 187,
-    },
-    {
-        title: '超級管理員',
-        x: 374,
-    },
-    {
-        title: '系統排程',
-        x: 561,
-    },
-];
+const { locale } = useI18n();
 
-const notes: FlowNote[] = [
-    {
-        points: [
-            '會員：用 LINE 開通會員卡，查看等級、點數與優惠券，並線上預約',
-            '管理員：在管理後台管理會員、點數、優惠券、活動與預約',
-            '超級管理員：在管理後台設定角色與權限',
-            '系統排程（虛線）：定期評估會員等級、處理逾期未審核的預約',
-            'LINE 平台：提供會員登入的身分驗證',
-            '會員卡與管理後台都經由 API Server 存取 Firestore 的同一份資料',
-        ],
-    },
-];
+const zh = {
+    ariaLabel: 'SaaS 會員系統角色互動圖：會員使用 LINE 會員卡，管理員與超級管理員使用管理後台，系統排程直接呼叫 API Server，API Server 存取 Firestore 並與 LINE 平台互動',
+    card: '會員卡',
+    admin: '管理後台',
+    line: 'LINE 平台',
+    caption: '會員與管理端各用各的入口，資料都經由 API Server 存取 Firestore。',
+    actors: [
+        {
+            title: '會員', x: 0,
+        },
+        {
+            title: '管理員', x: 187,
+        },
+        {
+            title: '超級管理員', x: 374,
+        },
+        {
+            title: '系統排程', x: 561,
+        },
+    ],
+    notes: [
+        {
+            points: [
+                '會員：用 LINE 開通會員卡，查看等級、點數與優惠券，並線上預約',
+                '管理員：在管理後台管理會員、點數、優惠券、活動與預約',
+                '超級管理員：在管理後台設定角色與權限',
+                '系統排程（虛線）：定期評估會員等級、處理逾期未審核的預約',
+                'LINE 平台：提供會員登入的身分驗證',
+                '會員卡與管理後台都經由 API Server 存取 Firestore 的同一份資料',
+            ],
+        },
+    ] as FlowNote[],
+};
+
+const en: typeof zh = {
+    ariaLabel: 'Actor diagram of the SaaS membership system: members use the LINE membership card, admins and super admins use the admin console, scheduled jobs call the API server directly, and the API server accesses Firestore and talks to the LINE platform',
+    card: 'Member card',
+    admin: 'Admin console',
+    line: 'LINE platform',
+    caption: 'Members and administrators each have their own entry point, and all data goes through the API server to Firestore.',
+    actors: [
+        {
+            title: 'Member', x: 0,
+        },
+        {
+            title: 'Admin', x: 187,
+        },
+        {
+            title: 'Super admin', x: 374,
+        },
+        {
+            title: 'Scheduler', x: 561,
+        },
+    ],
+    notes: [
+        {
+            points: [
+                'Members: activate the membership card with LINE, view tier, points and coupons, and book online',
+                'Admins: manage members, points, coupons, campaigns and bookings in the admin console',
+                'Super admins: configure roles and permissions in the admin console',
+                'Scheduler (dashed): periodically evaluates member tiers and handles bookings left unreviewed past their deadline',
+                'LINE platform: provides identity verification for member sign-in',
+                'The member card and the admin console both reach the same Firestore data through the API server',
+            ],
+        },
+    ],
+};
+
+const t = computed(() => (locale.value === 'en' ? en : zh));
 </script>
 
 <style scoped>

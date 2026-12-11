@@ -10,7 +10,11 @@ import { siteConfig } from '~/config/config';
 const route = useRoute();
 const slug = route.params.slug as string;
 
-const data = await queryContent('/works').where({ slug: slug }).findOne();
+const { locale } = useI18n();
+
+const data = await queryContent('/works').where({
+    slug, _locale: locale.value,
+}).findOne();
 
 if (!data) {
     throw createError({

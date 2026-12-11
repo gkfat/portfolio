@@ -4,7 +4,7 @@
             class="flow-svg"
             viewBox="0 0 722 356"
             role="img"
-            aria-label="派車系統角色互動圖：客戶與司機透過 LINE LIFF，使用者透過管理後台，兩者都經由後端服務存取同一份資料"
+            :aria-label="t.ariaLabel"
         >
             <defs>
                 <marker
@@ -25,7 +25,7 @@
 
             <!-- 角色 -->
             <g
-                v-for="actor in actors"
+                v-for="actor in t.actors"
                 :key="actor.title"
             >
                 <rect
@@ -87,7 +87,7 @@
                 x="612"
                 y="199"
             >
-                管理後台
+                {{ t.admin }}
             </text>
 
             <!-- 前端 ↔ 後端 -->
@@ -117,46 +117,80 @@
                 x="361"
                 y="327"
             >
-                後端服務
+                {{ t.backend }}
             </text>
         </svg>
 
         <figcaption class="flow-caption">
-            客戶、司機與使用者各自的入口不同，資料都存取自同一個後端服務。
+            {{ t.caption }}
         </figcaption>
 
-        <FlowNotes :notes="notes" />
+        <FlowNotes :notes="t.notes" />
     </figure>
 </template>
 
 <script lang="ts" setup>
 import FlowNotes, { type FlowNote } from '~/components/ui/FlowNotes.vue';
 
-const actors = [
-    {
-        title: '客戶',
-        x: 0,
-    },
-    {
-        title: '司機',
-        x: 251,
-    },
-    {
-        title: '使用者',
-        x: 502,
-    },
-];
+const { locale } = useI18n();
 
-const notes: FlowNote[] = [
-    {
-        points: [
-            '客戶（乘客・家屬）：透過 LINE LIFF 預約叫車、查詢訂單',
-            '司機：透過 LINE LIFF 查看任務',
-            '使用者（車行內勤）：透過管理後台建單、派車與管理基礎資料',
-            'LINE LIFF 與管理後台都經由後端服務存取同一份資料',
-        ],
-    },
-];
+const zh = {
+    ariaLabel: '無障礙派車接送服務系統角色互動圖：客戶與司機透過 LINE LIFF，使用者透過管理後台，兩者都經由後端服務存取同一份資料',
+    admin: '管理後台',
+    backend: '後端服務',
+    caption: '客戶、司機與使用者各自的入口不同，資料都存取自同一個後端服務。',
+    actors: [
+        {
+            title: '客戶', x: 0,
+        },
+        {
+            title: '司機', x: 251,
+        },
+        {
+            title: '使用者', x: 502,
+        },
+    ],
+    notes: [
+        {
+            points: [
+                '客戶（乘客・家屬）：透過 LINE LIFF 預約叫車、查詢訂單',
+                '司機：透過 LINE LIFF 查看任務',
+                '使用者（車行內勤）：透過管理後台建單、派車與管理基礎資料',
+                'LINE LIFF 與管理後台都經由後端服務存取同一份資料',
+            ],
+        },
+    ] as FlowNote[],
+};
+
+const en: typeof zh = {
+    ariaLabel: 'Actor diagram of the accessible ride-dispatch system: customers and drivers use LINE LIFF, staff use the admin console, and both reach the same data through the backend service',
+    admin: 'Admin console',
+    backend: 'Backend service',
+    caption: 'Customers, drivers and staff each have their own entry point, all backed by one backend service.',
+    actors: [
+        {
+            title: 'Customer', x: 0,
+        },
+        {
+            title: 'Driver', x: 251,
+        },
+        {
+            title: 'Staff', x: 502,
+        },
+    ],
+    notes: [
+        {
+            points: [
+                'Customers (passengers and family): book rides and look up orders through LINE LIFF',
+                'Drivers: view assigned tasks through LINE LIFF',
+                'Staff (dispatch office): create orders, dispatch vehicles and manage master data in the admin console',
+                'LINE LIFF and the admin console both reach the same data through the backend service',
+            ],
+        },
+    ],
+};
+
+const t = computed(() => (locale.value === 'en' ? en : zh));
 </script>
 
 <style scoped>

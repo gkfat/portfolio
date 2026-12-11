@@ -15,7 +15,7 @@
     
                     <v-spacer />
     
-                    <v-col class="d-none d-md-block" cols="auto">
+                    <v-col class="header-nav d-none d-md-flex align-center flex-nowrap" cols="auto">
                         <v-btn
                             v-for="item of navigation"
                             :key="item.anchor"
@@ -31,11 +31,40 @@
                             variant="outlined"
                             class="ml-2 text-none"
                             color="primary"
-                            rounded="0"
-                            to="/works"
+                            :to="localePath('/works')"
                         >
-                            作品集
+                            {{ copy.header.allWorks }}
                         </v-btn>
+
+                        <!-- 語系與主題屬於工具列，與導覽連結以分隔線區隔 -->
+                        <div class="header-tools ml-4 pl-4 d-flex align-center ga-1">
+                            <v-btn
+                                variant="text"
+                                class="px-2 text-none"
+                                :height="40"
+                                :ripple="false"
+                                :to="switchLocalePath(otherLocale.code)"
+                                :aria-label="copy.header.languageLabel"
+                                :lang="otherLocale.code"
+                            >
+                                <v-icon start>
+                                    mdi-translate
+                                </v-icon>
+                                {{ otherLocale.label }}
+                            </v-btn>
+
+                            <v-btn
+                                icon
+                                variant="text"
+                                :width="40"
+                                :height="40"
+                                :ripple="false"
+                                :aria-label="isDark ? copy.header.themeToLight : copy.header.themeToDark"
+                                @click="toggleTheme"
+                            >
+                                <v-icon>{{ isDark ? 'mdi-weather-sunny' : 'mdi-weather-night' }}</v-icon>
+                            </v-btn>
+                        </div>
                     </v-col>
 
                     <v-col class="d-block d-md-none" cols="auto">
@@ -64,7 +93,7 @@
                         :key="item.anchor"
                         variant="plain"
                         :ripple="false"
-                        class="opacity-100 text-white my-3"
+                        class="opacity-100 text-primary my-3"
                         @click="onNavClick(item.anchor)"
                     >
                         <p class="text-center">{{ item.name }}</p>
@@ -73,8 +102,26 @@
                     <v-divider class="w-50 mx-auto my-10" color="secondary" />
 
                     <v-list-item
-                        title="作品集"
-                        to="/works"
+                        :title="otherLocale.label"
+                        prepend-icon="mdi-translate"
+                        :to="switchLocalePath(otherLocale.code)"
+                        :lang="otherLocale.code"
+                        :ripple="false"
+                        class="text-center my-3"
+                        @click="toggleMobileMenu(false)"
+                    />
+
+                    <v-list-item
+                        :title="isDark ? copy.header.themeToLight : copy.header.themeToDark"
+                        :prepend-icon="isDark ? 'mdi-weather-sunny' : 'mdi-weather-night'"
+                        :ripple="false"
+                        class="text-center my-3"
+                        @click="toggleTheme"
+                    />
+
+                    <v-list-item
+                        :title="copy.header.allWorks"
+                        :to="localePath('/works')"
                         :ripple="false"
                         variant="outlined"
                         rounded
@@ -96,6 +143,22 @@ const {
     drawer, navigation, onNavClick, toggleMobileMenu,
 } = useNavigator();
 const { mdAndUp } = useDisplay();
+const copy = useCopy();
+const localePath = useLocalePath();
+const switchLocalePath = useSwitchLocalePath();
+const { locale } = useI18n();
+
+// 切換按鈕顯示「另一個」語言，以該語言自己的文字標示
+const otherLocale = computed(() => (locale.value === 'en'
+    ? {
+        code: 'zh-TW' as const, label: '中文',
+    }
+    : {
+        code: 'en' as const, label: 'EN',
+    }));
+const {
+    isDark, toggleTheme,
+} = useThemeMode();
 
 // 儲存原始滾動位置
 let scrollPosition = 0;
@@ -213,6 +276,32 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+/* 導覽與工具列固定同一列，空間不足時整體縮小間距而不換行 */
+.header-nav {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.header-nav > * {
+    flex: none;
+}
+
+@media (max-width: 1100px) {
+    .header-nav :deep(.v-btn.px-2) {
+        padding-inline: 4px !important;
+    }
+
+    .header-tools {
+        margin-left: 8px !important;
+        padding-left: 8px !important;
+    }
+}
+
+/* 工具列（語系、主題）與導覽之間的分隔線 */
+.header-tools {
+    border-left: 1px solid var(--hairline);
+}
+
 /* 確保 header 在最高層級，不被模糊影響 */
 :deep(.v-app-bar) {
     filter: none !important;

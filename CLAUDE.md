@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 pnpm dev          # 開發伺服器 (http://localhost:3000)
-pnpm build        # SSR 建構
-pnpm generate     # SSG 靜態生成（部署用）
+pnpm build        # 建構（preset 同為 cloudflare-pages-static）
+pnpm generate     # SSG 靜態生成，輸出至 dist/（部署用）
 pnpm preview      # 預覽已建構的靜態站
 pnpm lint         # ESLint 自動修正（pre-commit hook 也會執行）
 pnpm cf:build     # Cloudflare Pages 建構腳本
@@ -17,7 +17,7 @@ Node.js >= 22 / pnpm 9.15.2（見 `.nvmrc`）。
 
 ## Architecture
 
-**Nuxt 3 / SSR**（Cloudflare Pages Functions），部署於 Cloudflare Pages。UI 框架為 **Vuetify 3**，內容由 **@nuxt/content** 驅動（Markdown 檔案）。
+**Nuxt 3 / SSG**（建置時預渲染成純靜態檔，無 Worker / Functions），部署於 Cloudflare Pages。UI 框架為 **Vuetify 3**，內容由 **@nuxt/content** 驅動（Markdown 檔案）。
 
 ### 目錄職責
 
@@ -50,4 +50,4 @@ Node.js >= 22 / pnpm 9.15.2（見 `.nvmrc`）。
 
 ### 部署
 
-Cloudflare Pages 使用 `cf:build`（`nuxt build`，SSR）建構：Nitro 自動偵測 `CF_PAGES` 並輸出至 `dist/`（含 `_worker.js`），Pages 的 build output directory 須設為 `dist`。`CF_PAGES` 環境下 `@nuxt/image` 改用 `provider: 'none'`（Workers 無法執行 ipx/sharp）。`/` 以 `routeRules` 301 導向 `/home`。`pnpm generate` 仍可產生純靜態檔供本地檢查。
+Cloudflare Pages 使用 `cf:build`（`nuxt generate`，SSG）建構：Nitro preset 為 `cloudflare-pages-static`，輸出至 `dist/`（含 `_redirects`、`_headers`，無 `_worker.js`），Pages 的 build output directory 須設為 `dist`。`CF_PAGES` 環境下 `@nuxt/image` 改用 `provider: 'none'`（靜態輸出無法執行 ipx/sharp）。`/` 以 `routeRules` 301 導向 `/home`（由 preset 輸出到 `_redirects`）。作品詳細頁路由由 `nuxt.config.ts` 讀取 `content/works/*.md` 的 `slug` 明確列入預渲染；新增作品後需重新 generate。
