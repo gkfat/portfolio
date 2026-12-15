@@ -16,6 +16,8 @@ images:
   - /images/works/2024-welcabin-admin/2.png
   - /images/works/2024-welcabin-admin/1.png
   - /images/works/2024-welcabin-admin/5.png
+  - /images/works/2024-welcabin-admin/6.png
+  - /images/works/2024-welcabin-admin/7.png
   - /images/works/2024-welcabin-liff/1.png
   - /images/works/2024-welcabin-liff/2.png
   - /images/works/2024-welcabin-liff/3.png
