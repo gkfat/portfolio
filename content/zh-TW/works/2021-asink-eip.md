@@ -41,6 +41,8 @@ roles:
 - Cronjob
 - 部署與維護
 
+其中檔案上傳管理的開發過程，整理在這篇筆記：[專案筆記 - 來寫一個串接 NAS 的檔案管理服務吧！](/notes/project-file-upload-service)
+
 ## Architecture
 
 - Angular 前端 + Python 後端，資料存於 MariaDB
