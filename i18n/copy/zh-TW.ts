@@ -20,6 +20,7 @@ export const zhTW: Copy = {
     ],
     header: {
         allWorks: '全部案例',
+        notes: '筆記',
         themeToLight: '切換為淺色主題',
         themeToDark: '切換為深色主題',
         languageLabel: '切換語言',
@@ -43,6 +44,9 @@ export const zhTW: Copy = {
             },
             {
                 label: '全部案例', to: '/works',
+            },
+            {
+                label: '筆記', to: '/notes',
             },
             {
                 label: '關於', to: '/#about',

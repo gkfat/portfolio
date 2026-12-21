@@ -23,6 +23,7 @@ export type Copy = {
     nav: { label: string; anchor: string }[];
     header: {
         allWorks: string; // 導向 /works 的按鈕
+        notes?: string; // 導向 /notes 的連結；未提供的語系（沒有文章）不顯示
         themeToLight: string;
         themeToDark: string;
         languageLabel: string;

@@ -5,15 +5,17 @@ import { siteConfig } from './config/config';
 
 // 作品詳細頁：列表未必連到每一件（例如僅外連的作品），因此從 front matter 的 slug 明確列出，確保全部預渲染
 // 各語系只預渲染該語系實際有檔案的作品，避免 /en 缺檔時產生 404 而使 generate 失敗
-const workRoutesOf = (dir: string, prefix: string): string[] => readdirSync(`./content/${dir}/works`)
+const contentRoutesOf = (dir: string, section: 'works' | 'notes', prefix: string): string[] => readdirSync(`./content/${dir}/${section}`)
     .filter(file => file.endsWith('.md'))
     .flatMap((file) => {
-        const slug = /^slug:\s*["']?([^"'\s]+)["']?\s*$/m.exec(readFileSync(`./content/${dir}/works/${file}`, 'utf-8'))?.[1];
+        const slug = /^slug:\s*["']?([^"'\s]+)["']?\s*$/m.exec(readFileSync(`./content/${dir}/${section}/${file}`, 'utf-8'))?.[1];
 
-        return slug ? [`${prefix}/works/${slug}`] : [];
+        return slug ? [`${prefix}/${section}/${slug}`] : [];
     });
 
-const workRoutes: string[] = [...workRoutesOf('zh-TW', ''), ...workRoutesOf('en', '/en')];
+const workRoutes: string[] = [...contentRoutesOf('zh-TW', 'works', ''), ...contentRoutesOf('en', 'works', '/en')];
+// 文章目前只有中文版
+const noteRoutes: string[] = contentRoutesOf('zh-TW', 'notes', '');
 
 // Cloudflare 部署（CF_PAGES 為 Pages build 環境變數）：靜態輸出不執行 sharp/ipx
 const isCloudflare = Boolean(process.env.CF_PAGES) || Boolean(process.env.NITRO_PRESET?.includes('cloudflare'));
@@ -60,7 +62,9 @@ export default defineNuxtConfig({
                 '/works',
                 '/en',
                 '/en/works',
+                '/notes',
                 ...workRoutes,
+                ...noteRoutes,
                 '/sitemap.xml',
                 '/robots.txt',
             ],
@@ -151,7 +155,22 @@ export default defineNuxtConfig({
         // 資料夾第一層為語系（content/zh-TW/…、content/en/…）：_path 會去掉語系前綴，並以 _locale 區分
         locales: ['zh-TW', 'en'],
         defaultLocale: 'zh-TW',
-        highlight: { theme: 'github-dark' },
+        highlight: {
+            theme: 'github-dark',
+            // 預設語言之外，筆記用到的 dockerfile 需另外載入
+            langs: [
+                'js',
+                'ts',
+                'json',
+                'bash',
+                'yaml',
+                'html',
+                'css',
+                'vue',
+                'md',
+                'dockerfile',
+            ],
+        },
         markdown: {
             anchorLinks: false,
             toc: {

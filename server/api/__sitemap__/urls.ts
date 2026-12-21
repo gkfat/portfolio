@@ -8,10 +8,20 @@ export default defineSitemapEventHandler(async (event) => {
         .only(['slug'])
         .find();
 
-    return works
-        .filter(work => Boolean(work.slug))
-        .map(work => ({
-            loc: `/works/${work.slug}`,
-            _i18nTransform: true,
-        }));
+    // 文章只有中文版，不做語系展開
+    const notes = await serverQueryContent<{ slug?: string }>(event, '/notes')
+        .where({ _locale: 'zh-TW' })
+        .only(['slug'])
+        .find();
+
+    return [
+        ...works
+            .filter(work => Boolean(work.slug))
+            .map(work => ({
+                loc: `/works/${work.slug}`,
+                _i18nTransform: true,
+            })), ...notes
+            .filter(note => Boolean(note.slug))
+            .map(note => ({ loc: `/notes/${note.slug}` })),
+    ];
 });

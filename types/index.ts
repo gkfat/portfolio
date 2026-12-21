@@ -34,6 +34,15 @@ export type Work = {
   featured?: FeaturedCase;
 }
 
+// /notes 文章的 front matter
+export type Note = {
+  slug: string;
+  title: string;
+  date: string; // YYYY-MM-DD
+  category: string; // 顯示於列表與文章頁的分類標籤
+  description: string;
+}
+
 export type ListItem = {
   title: string;
   subtitle?: string;

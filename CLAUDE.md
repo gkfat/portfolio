@@ -29,6 +29,7 @@ Node.js >= 22 / pnpm 9.15.2（見 `.nvmrc`）。
 | `content/works/` | 每件作品一個 Markdown 檔，front matter 定義 `Work` 型別欄位 |
 | `content/experience/` | 工作經歷 Markdown，front matter 對應 `Experience` 型別 |
 | `content/hide/` | 不在公開列表顯示的作品 |
+| `content/zh-TW/notes/` | `/notes` 文章（僅中文版），front matter 對應 `Note` 型別 |
 | `config/config.ts` | 全站設定（`siteConfig`、`contactInfo`、`localeConfig`） |
 | `seo/` | SEO 字典（`base.ts`、`i18n.ts`、`pages.ts`） |
 | `types/index.ts` | 全域 TypeScript 型別 |
@@ -47,6 +48,10 @@ Node.js >= 22 / pnpm 9.15.2（見 `.nvmrc`）。
    內文依 Case Study 模板的 h2 順序：Overview、Business Problem、Discovery、Proposed Solution、Architecture、Implementation、Challenges & Trade-offs、Evaluation & Results、Demo、Lessons Learned。尚未確認的段落不要放進 `content/`（草稿放在 gitignore 的 `local-notes/case-study-drafts/`），確認後才搬入；成果數據不得虛構，未量測者標示「尚未量測」。
 2. 圖片放 `public/images/works/<slug>/`。
 3. 若要列為首頁案例，在 front matter 加上 `featured`（`order`、`context`、`problem`、`outcome`、`capabilities[]`、`mockup.desktop` / `mockup.mobile`），型別見 `types/index.ts` 的 `FeaturedCase`。
+
+### 新增文章流程
+
+在 `content/zh-TW/notes/` 新增 Markdown 檔，front matter 需包含 `title`、`slug`、`date`（`YYYY-MM-DD`）、`category`、`description`；內文不放 h1。圖片放 `public/images/notes/<slug>/`。文章路由由 `nuxt.config.ts` 讀取 `slug` 列入預渲染。
 
 ### 部署
 

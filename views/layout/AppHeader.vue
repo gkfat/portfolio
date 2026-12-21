@@ -27,23 +27,36 @@
                             <span class="text-primary">{{ item.name }}</span>
                         </v-btn>
 
-                        <v-btn
-                            variant="outlined"
-                            class="ml-2 text-none"
-                            color="primary"
-                            :to="localePath('/works')"
-                        >
-                            {{ copy.header.allWorks }}
-                        </v-btn>
+                        <!-- 獨立頁面，與首頁段落錨點以分隔線區隔 -->
+                        <div class="header-group ml-4 pl-4 d-flex align-center ga-2">
+                            <v-btn
+                                v-if="copy.header.notes"
+                                variant="outlined"
+                                class="text-none"
+                                color="primary"
+                                :to="localePath('/notes')"
+                            >
+                                {{ copy.header.notes }}
+                            </v-btn>
+
+                            <v-btn
+                                variant="outlined"
+                                class="text-none"
+                                color="primary"
+                                :to="localePath('/works')"
+                            >
+                                {{ copy.header.allWorks }}
+                            </v-btn>
+                        </div>
 
                         <!-- 語系與主題屬於工具列，與導覽連結以分隔線區隔 -->
-                        <div class="header-tools ml-4 pl-4 d-flex align-center ga-1">
+                        <div class="header-group ml-4 pl-4 d-flex align-center ga-1">
                             <v-btn
                                 variant="text"
                                 class="px-2 text-none"
                                 :height="40"
                                 :ripple="false"
-                                :to="switchLocalePath(otherLocale.code)"
+                                :to="otherLocalePath"
                                 :aria-label="copy.header.languageLabel"
                                 :lang="otherLocale.code"
                             >
@@ -102,9 +115,32 @@
                     <v-divider class="w-50 mx-auto my-10" color="secondary" />
 
                     <v-list-item
+                        v-if="copy.header.notes"
+                        :title="copy.header.notes"
+                        :to="localePath('/notes')"
+                        :ripple="false"
+                        variant="outlined"
+                        rounded
+                        class="text-center my-3"
+                        @click="toggleMobileMenu(false)"
+                    />
+
+                    <v-list-item
+                        :title="copy.header.allWorks"
+                        :to="localePath('/works')"
+                        :ripple="false"
+                        variant="outlined"
+                        rounded
+                        class="text-center my-3"
+                        @click="toggleMobileMenu(false)"
+                    />
+
+                    <v-divider class="w-50 mx-auto my-10" color="secondary" />
+
+                    <v-list-item
                         :title="otherLocale.label"
                         prepend-icon="mdi-translate"
-                        :to="switchLocalePath(otherLocale.code)"
+                        :to="otherLocalePath"
                         :lang="otherLocale.code"
                         :ripple="false"
                         class="text-center my-3"
@@ -117,16 +153,6 @@
                         :ripple="false"
                         class="text-center my-3"
                         @click="toggleTheme"
-                    />
-
-                    <v-list-item
-                        :title="copy.header.allWorks"
-                        :to="localePath('/works')"
-                        :ripple="false"
-                        variant="outlined"
-                        rounded
-                        class="text-center my-3"
-                        @click="toggleMobileMenu(false)"
                     />
                 </div>
             </v-container>
@@ -156,6 +182,10 @@ const otherLocale = computed(() => (locale.value === 'en'
     : {
         code: 'en' as const, label: 'EN',
     }));
+// 僅有單一語系的頁面（/notes）沒有對應網址，改回該語系首頁
+const otherLocalePath = computed(() => switchLocalePath(otherLocale.value.code)
+    || localePath('/', otherLocale.value.code));
+
 const {
     isDark, toggleTheme,
 } = useThemeMode();
@@ -291,14 +321,14 @@ onUnmounted(() => {
         padding-inline: 4px !important;
     }
 
-    .header-tools {
+    .header-group {
         margin-left: 8px !important;
         padding-left: 8px !important;
     }
 }
 
-/* 工具列（語系、主題）與導覽之間的分隔線 */
-.header-tools {
+/* 導覽分組（首頁錨點／獨立頁面／工具列）之間的分隔線 */
+.header-group {
     border-left: 1px solid var(--hairline);
 }
 

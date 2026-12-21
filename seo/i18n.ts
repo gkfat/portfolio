@@ -10,6 +10,16 @@ export const seoI18n = {
             description: '企業系統整合、流程自動化與客製化軟體的實作案例，包含合作案例與 Side Projects',
             keywords: '案例, 專案案例, 系統整合, 流程自動化, 客製化軟體, Vue.js, Nuxt, TypeScript',
         },
+        notes: {
+            title: '筆記',
+            description: '需求拆解、系統開發與接案過程的筆記',
+            keywords: '筆記, 需求分析, B2B 開發, 系統開發',
+        },
+        note: {
+            title: '{title}',
+            description: '{description}',
+            keywords: '筆記, 需求分析, B2B 開發, 系統開發',
+        },
         work: {
             title: '案例說明 - {title}',
             description: '{description}',
@@ -26,6 +36,16 @@ export const seoI18n = {
             title: 'Case Studies',
             description: 'Case studies in enterprise system integration, workflow automation and custom software, including client projects and personal projects',
             keywords: 'Case Studies, Client Projects, System Integration, Workflow Automation, Custom Software',
+        },
+        notes: {
+            title: 'Notes',
+            description: 'Notes on requirements analysis, system development and client work',
+            keywords: 'Notes, Requirements Analysis, System Development',
+        },
+        note: {
+            title: '{title}',
+            description: '{description}',
+            keywords: 'Notes, Requirements Analysis, System Development',
         },
         work: {
             title: 'Case Study - {title}',
