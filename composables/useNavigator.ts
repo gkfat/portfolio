@@ -40,10 +40,13 @@ export function useNavigator() {
         // 立即關閉 mobile drawer
         drawer.value = false;
         
-        const homePath = localePath('/home');
+        const homePath = localePath('/');
 
-        if (!route.path.startsWith(homePath)) {
-            // 跳轉到 home 頁面
+        // 根路徑是所有路徑的前綴，須完整比對（忽略尾隨斜線）
+        const withoutSlash = (path: string) => path.replace(/\/$/, '');
+
+        if (withoutSlash(route.path) !== withoutSlash(homePath)) {
+            // 跳轉到首頁
             await router.push(homePath);
             // 等待 DOM 更新
             await nextTick();

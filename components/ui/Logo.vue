@@ -25,7 +25,7 @@ const copy = useCopy();
 const localePath = useLocalePath();
 
 function homeTop() {
-    router.push(localePath('/home'));
+    router.push(localePath('/'));
 
     window.scrollTo({
         top: 0,

@@ -28,16 +28,17 @@ export default defineNuxtConfig({
         trailingSlash: false,
     },
 
-    // `/` 於 server 端 301 到 /home（不依賴 client JS，爬蟲可直接跟隨）
     routeRules: {
-        '/': {
+        // 舊首頁網址 301 到根路徑。目的地須帶 query：瀏覽器可能仍快取舊的 `/` → `/home` 301，
+        // 導回不帶 query 的 `/` 會形成 redirect loop
+        '/home': {
             redirect: {
-                to: '/home', statusCode: 301, 
+                to: '/?ref=home', statusCode: 301,
             },
         },
-        '/en': {
+        '/en/home': {
             redirect: {
-                to: '/en/home', statusCode: 301,
+                to: '/en?ref=home', statusCode: 301,
             },
         },
         // 派車系統 LIFF 與後台合併為同一個作品，舊網址 301 到合併後的頁面
@@ -53,11 +54,11 @@ export default defineNuxtConfig({
     nitro: { 
         preset: 'cloudflare-pages-static',
         prerender: { 
-            // `/` 為 redirect，爬蟲從 /home 起算；作品詳細頁以 workRoutes 明確列入
+            // 作品詳細頁以 workRoutes 明確列入
             routes: [
-                '/home',
+                '/',
                 '/works',
-                '/en/home',
+                '/en',
                 '/en/works',
                 ...workRoutes,
                 '/sitemap.xml',
@@ -215,8 +216,6 @@ export default defineNuxtConfig({
 
     sitemap: {
         zeroRuntime: true,
-        // `/` 為 redirect，不納入 sitemap
-        exclude: ['/'],
         sources: ['/api/__sitemap__/urls'],
     },
 });

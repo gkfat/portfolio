@@ -33,22 +33,22 @@ export const zhTW: Copy = {
         linksHeading: '連結',
         sitemap: [
             {
-                label: '服務', to: '/home#solutions',
+                label: '服務', to: '/#solutions',
             },
             {
-                label: '合作方式', to: '/home#process',
+                label: '合作方式', to: '/#process',
             },
             {
-                label: '案例', to: '/home#cases',
+                label: '案例', to: '/#cases',
             },
             {
                 label: '全部案例', to: '/works',
             },
             {
-                label: '關於', to: '/home#about',
+                label: '關於', to: '/#about',
             },
             {
-                label: '聯絡', to: '/home#contact',
+                label: '聯絡', to: '/#contact',
             },
         ],
         rights: 'Gk All rights reserved.',

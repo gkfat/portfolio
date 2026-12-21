@@ -33,22 +33,22 @@ export const en: Copy = {
         linksHeading: 'Links',
         sitemap: [
             {
-                label: 'Services', to: '/home#solutions',
+                label: 'Services', to: '/#solutions',
             },
             {
-                label: 'Process', to: '/home#process',
+                label: 'Process', to: '/#process',
             },
             {
-                label: 'Cases', to: '/home#cases',
+                label: 'Cases', to: '/#cases',
             },
             {
                 label: 'All Cases', to: '/works',
             },
             {
-                label: 'About', to: '/home#about',
+                label: 'About', to: '/#about',
             },
             {
-                label: 'Contact', to: '/home#contact',
+                label: 'Contact', to: '/#contact',
             },
         ],
         rights: 'Gk All rights reserved.',
