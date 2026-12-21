@@ -129,7 +129,6 @@ export type Copy = {
         title: string;
         lead: string;
         filters: { work: string; poc: string; side_project: string };
-        columns: { year: string; title: string; builtWith: string; link: string };
         websiteAria: string; // 「{title} 網站」
         detail: {
             back: string;

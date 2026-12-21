@@ -15,96 +15,28 @@
                 </button>
             </div>
 
-            <!-- 表頭（桌機） -->
-            <v-row
-                no-gutters
-                class="rule-top py-3 d-none d-sm-flex"
-            >
-                <v-col sm="2" class="eyebrow text-lightgrey">
-                    {{ copy.works.columns.year }}
-                </v-col>
-                <v-col sm="5" class="eyebrow text-lightgrey">
-                    {{ copy.works.columns.title }}
-                </v-col>
-                <v-col sm="4" class="eyebrow text-lightgrey">
-                    {{ copy.works.columns.builtWith }}
-                </v-col>
-                <v-col sm="1" class="eyebrow text-lightgrey text-right">
-                    {{ copy.works.columns.link }}
+            <v-row>
+                <v-col
+                    v-for="work in filteredWorks"
+                    :key="work.slug"
+                    cols="12"
+                    sm="6"
+                    lg="4"
+                >
+                    <WorkCard :work="work" />
                 </v-col>
             </v-row>
-
-            <v-row
-                v-for="work in filteredWorks"
-                :key="work.slug"
-                no-gutters
-                class="rule-top py-5 align-baseline"
-            >
-                <v-col cols="12" sm="2">
-                    <span class="text-body-1 text-lightgrey">{{ work.year }}</span>
-                </v-col>
-                <v-col
-                    cols="12"
-                    sm="5"
-                    class="pe-sm-6"
-                >
-                    <NuxtLink
-                        :to="localePath(`/works/${work.slug}`)"
-                        class="work-title text-h6 font-weight-bold text-primary text-decoration-none"
-                    >
-                        {{ work.title }}
-                    </NuxtLink>
-                </v-col>
-                <v-col
-                    cols="12"
-                    sm="4"
-                    class="mt-2 mt-sm-0 pe-sm-4"
-                >
-                    <p class="text-body-2 text-lightgrey">
-                        {{ sortedTechList(work.tech).join(' · ') }}
-                    </p>
-                </v-col>
-                <v-col
-                    cols="12"
-                    sm="1"
-                    class="d-flex justify-sm-end mt-2 mt-sm-0"
-                >
-                    <v-btn
-                        v-if="work.github"
-                        variant="plain"
-                        target="_blank"
-                        color="primary"
-                        icon="mdi-github"
-                        size="small"
-                        :href="work.github"
-                        :ripple="false"
-                        :aria-label="`${work.title} GitHub`"
-                    />
-                    <v-btn
-                        v-if="work.url"
-                        variant="plain"
-                        target="_blank"
-                        color="primary"
-                        icon="mdi-open-in-new"
-                        size="small"
-                        :href="work.url"
-                        :ripple="false"
-                        :aria-label="`${work.title} ${copy.works.websiteAria}`"
-                    />
-                </v-col>
-            </v-row>
-            <div class="rule-top" />
         </v-container>
     </section>
 </template>
 
 <script setup lang="ts">
+import WorkCard from '~/components/ui/WorkCard.vue';
 import type {
     Work, WorkType,
 } from '~/types';
 
 const copy = useCopy();
-const localePath = useLocalePath();
 
 const allTypes = computed<{ value: WorkType; label: string }[]>(() => [
     {
@@ -143,10 +75,6 @@ const filteredWorks = computed(() =>
         .sort((a, b) => Number(b.year) - Number(a.year)
             || (a.order ?? DEFAULT_ORDER) - (b.order ?? DEFAULT_ORDER)),
 );
-
-const sortedTechList = (techs: string[]) => {
-    return [...techs].sort((a, b) => a.localeCompare(b));
-};
 </script>
 
 <style scoped>
@@ -157,13 +85,5 @@ const sortedTechList = (techs: string[]) => {
 
 .filter-btn.is-active {
     border-bottom-color: rgb(var(--v-theme-secondary));
-}
-
-.work-title {
-    transition: color 0.2s;
-}
-
-.work-title:hover {
-    color: rgb(var(--v-theme-secondary));
 }
 </style>

@@ -404,9 +404,6 @@ export const en: Copy = {
         filters: {
             work: 'Client Projects', poc: 'POC', side_project: 'Side Projects',
         },
-        columns: {
-            year: 'Year', title: 'Title', builtWith: 'Built with', link: 'Link',
-        },
         websiteAria: 'website',
         detail: {
             back: 'All Cases',

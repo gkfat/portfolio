@@ -408,9 +408,6 @@ export const zhTW: Copy = {
         filters: {
             work: '合作案例', poc: 'POC', side_project: 'Side Projects',
         },
-        columns: {
-            year: 'Year', title: 'Title', builtWith: 'Built with', link: 'Link',
-        },
         websiteAria: '網站',
         detail: {
             back: '全部案例',
