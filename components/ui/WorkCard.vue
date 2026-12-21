@@ -17,6 +17,7 @@
                 <NuxtLink
                     :to="localePath(`/works/${work.slug}`)"
                     class="card-cover d-flex align-center justify-center text-decoration-none"
+                    :title="work.title"
                     tabindex="-1"
                     aria-hidden="true"
                 >
