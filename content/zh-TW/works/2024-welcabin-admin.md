@@ -34,7 +34,7 @@ featured:
   problem: "預約需求來自多個管道、資訊分散，車行難以集中管控與安排車趟。"
   outcome: "長期合作專案，系統持續擴充（AI 排班、復康訂車、乘客簽到），提供線上 Demo；量化成效尚未量測。"
   capabilities:
-    - "System Integration"
+    - "系統整合"
     - "LINE LIFF"
     - "調度流程設計"
   mockup:

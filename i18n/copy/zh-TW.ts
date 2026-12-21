@@ -19,7 +19,7 @@ export const zhTW: Copy = {
         },
     ],
     header: {
-        allWorks: '全部案例',
+        allWorks: '合作案例',
         notes: '筆記',
         themeToLight: '切換為淺色主題',
         themeToDark: '切換為深色主題',
@@ -29,7 +29,7 @@ export const zhTW: Copy = {
     footer: {
         lead: '有想解決的流程問題？',
         cta: '聯絡',
-        tagline: '你的外部 PM + 工程團隊 · Taiwan',
+        tagline: '你的外部 PM + 工程團隊 · 台灣',
         sitemapHeading: '網站',
         linksHeading: '連結',
         sitemap: [
@@ -43,7 +43,7 @@ export const zhTW: Copy = {
                 label: '案例', to: '/#cases',
             },
             {
-                label: '全部案例', to: '/works',
+                label: '合作案例', to: '/works',
             },
             {
                 label: '筆記', to: '/notes',
@@ -78,13 +78,13 @@ export const zhTW: Copy = {
         },
     },
     hero: {
-        eyebrow: 'AI Solutions Engineer · Taiwan',
-        titleLead: 'Your External PM',
-        titleAccent: '+ Engineering Team.',
+        eyebrow: 'AI Solutions Engineer · 台灣',
+        titleLead: '你的外部 PM',
+        titleAccent: '+ 工程團隊。',
         paragraph: '我用 PM 的思維，把錯綜複雜的需求拆解、分析、排出優先順序；再用 RD 的思維，規劃適合的解決方案，並親自開發、導入與維護。一個窗口，從問題釐清到長期營運，做你值得信任的長期合作夥伴。',
-        ctaPrimary: 'See How I Work',
-        ctaSecondary: 'Discuss a Project',
-        availability: 'Open to long-term partnerships: AI integration, workflow automation & system integration.',
+        ctaPrimary: '看我怎麼合作',
+        ctaSecondary: '洽談專案',
+        availability: '歡迎長期合作：AI 導入、流程自動化與系統整合。',
     },
     heroFlow: {
         ariaLabel: '合作流程：錯綜複雜的需求，經 PM 思維拆解、RD 思維規劃，到開發導入與長期維護',
@@ -159,7 +159,7 @@ export const zhTW: Copy = {
                 desc: '把散在各部門的想法拆解成範圍、優先順序與里程碑，講清楚做什麼、不做什麼、怎麼驗收。',
             },
             {
-                title: 'Workflow Automation',
+                title: '流程自動化',
                 desc: '將重複、跨系統的人工流程轉換成可追蹤的自動化工作流。',
                 withOrderflowCase: true,
             },
@@ -184,8 +184,8 @@ export const zhTW: Copy = {
                 desc: '已經知道要做什麼：依序走完整流程，每步都有交付物。',
                 steps: [
                     {
-                        title: 'Discovery',
-                        desc: '需求探索與流程盤點',
+                        title: '需求探索',
+                        desc: '訪談需求、盤點現行流程',
                         lenses: ['PM'],
                         deliverables: [
                             '需求訪談整理',
@@ -194,7 +194,7 @@ export const zhTW: Copy = {
                         ],
                     },
                     {
-                        title: 'Solution Design',
+                        title: '方案設計',
                         desc: '範圍、方案與架構設計',
                         lenses: ['PM', 'RD'],
                         deliverables: [
@@ -204,25 +204,25 @@ export const zhTW: Copy = {
                         ],
                     },
                     {
-                        title: 'Prototype',
+                        title: '原型驗證',
                         desc: '快速驗證關鍵假設',
                         lenses: ['RD'],
                         deliverables: ['可操作的 Prototype', '驗證結果與取捨紀錄'],
                     },
                     {
-                        title: 'Production',
+                        title: '正式開發',
                         desc: '正式開發與系統整合',
                         lenses: ['RD'],
                         deliverables: ['可運作的系統', '測試與品質檢查'],
                     },
                     {
-                        title: 'Deployment',
+                        title: '部署上線',
                         desc: '部署、監控與驗收',
                         lenses: ['RD', 'PM'],
                         deliverables: ['上線環境與監控', '驗收項目清單'],
                     },
                     {
-                        title: 'Handover',
+                        title: '交接維護',
                         desc: '文件、教育訓練與維護',
                         lenses: ['PM', 'RD'],
                         deliverables: [
@@ -316,43 +316,43 @@ export const zhTW: Copy = {
         detailButton: '查看案例詳情',
         allButton: '查看全部案例',
         workTypes: {
-            work: 'Client Project', poc: 'POC', side_project: 'Personal Project',
+            work: '合作案例', poc: 'POC', side_project: '個人專案',
         },
     },
     capabilities: {
-        experimentTag: 'EXPERIMENT',
+        experimentTag: '實驗中',
         groups: [
             {
-                title: 'AI Engineering',
+                title: 'AI 工程',
                 items: [
-                    'AI-assisted Development（SDD 規格驅動開發）',
-                    'LLM API Integration（Structured Outputs）',
-                    'LLM Evaluation（評估資料集與自動評分）',
+                    'AI 輔助開發（SDD 規格驅動開發）',
+                    'LLM API 整合（Structured Outputs）',
+                    'LLM 評估（評估資料集與自動評分）',
                 ],
                 experiments: ['RAG / Embedding', 'Function Calling'],
             },
             {
-                title: 'Backend & Integration',
+                title: '後端與系統整合',
                 items: [
                     'RESTful API',
-                    'Authentication / RBAC',
-                    'Third-party Login（Google / LINE / OTP）',
+                    '身分驗證 / RBAC',
+                    '第三方登入（Google / LINE / OTP）',
                     'Firebase / Firestore',
                     'PostgreSQL（Drizzle、交易與併發控制）',
                 ],
             },
             {
-                title: 'Frontend & Product',
+                title: '前端與產品',
                 items: [
                     'Vue / Nuxt / TypeScript',
-                    'Admin Dashboard',
-                    'SaaS Architecture（Monorepo）',
+                    '管理後台',
+                    'SaaS 架構（Monorepo）',
                     'LINE LIFF',
                 ],
             },
             {
-                title: 'Deployment & Operations',
-                items: ['Cloud Deployment', 'Automated Deployment Setup'],
+                title: '部署與維運',
+                items: ['雲端部署', '自動化部署設定'],
             },
         ],
     },
@@ -363,9 +363,9 @@ export const zhTW: Copy = {
         skillsHeading: '近期較常使用的技能',
     },
     contact: {
-        heading: 'Have a Problem to Solve?',
+        heading: '有想解決的問題嗎？',
         lead: '無論是 AI 應用、流程自動化或系統整合，不論需求已經明確，或只有一個想像，歡迎先來聊聊，讓我們把想法變成可運作的解決方案。',
-        primaryButton: 'Discuss a Project',
+        primaryButton: '洽談專案',
         needsHeading: '適合洽談的需求',
         needs: [
             '需求盤點與方案規劃',
@@ -403,14 +403,14 @@ export const zhTW: Copy = {
     },
     works: {
         eyebrow: 'Cases',
-        title: 'Selected Case Studies',
+        title: '合作案例',
         lead: '我協助企業解決的實際問題：從系統整合、流程自動化到客製化軟體，包含合作案例與 Side Projects。',
         filters: {
             work: '合作案例', poc: 'POC', side_project: 'Side Projects',
         },
         websiteAria: '網站',
         detail: {
-            back: '全部案例',
+            back: '合作案例',
             projectType: 'Project Type',
             period: 'Period',
             year: 'Year',

@@ -52,7 +52,7 @@ featured:
   problem: "每次導入會員系統都得從零開發，耗時又重複。"
   outcome: "個人專案（範本），已部署可操作的後台與 LINE 會員卡 Demo；導入成效尚未量測。"
   capabilities:
-    - "SaaS Architecture（Monorepo）"
+    - "SaaS 架構（Monorepo）"
     - "RBAC"
     - "LINE LIFF"
     - "自動化部署"

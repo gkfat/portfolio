@@ -39,9 +39,9 @@ featured:
   problem: "規格缺漏要來回追問、產品對不上料號、舊價格憑印象沿用，同一筆詢價也可能被重複處理，業務之間的客戶權限也不清楚。"
   outcome: "Prototype：LLM 擷取並標示推測與缺漏，產品匹配、規則、報價草稿與核准由程式與人決定。38 封模擬信件單次評估，欄位正確率 99.2%、整筆完全正確 94.6%；正式環境成效尚未量測。"
   capabilities:
-    - "AI-assisted Workflow"
-    - "Workflow Automation"
-    - "Human-in-the-loop"
+    - "AI 輔助流程"
+    - "流程自動化"
+    - "人工覆核"
     - "RBAC"
   mockup:
     desktop: "/images/works/2026-business-ops-agent/1.jpg"

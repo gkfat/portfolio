@@ -23,8 +23,8 @@ featured:
   problem: "現場生產進度仰賴人工回報，管理端無法即時掌握每張工單的狀況。"
   outcome: "已實作現場掃描 QR Code 登錄與工單即時追蹤；量化成效尚未量測。"
   capabilities:
-    - "Workflow Automation"
-    - "Admin Dashboard"
+    - "流程自動化"
+    - "管理後台"
     - "帳號權限"
   mockup:
     desktop: "/images/works/2024-cnc-mes/1.jpg"

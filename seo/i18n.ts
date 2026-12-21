@@ -2,7 +2,7 @@ export const seoI18n = {
     'zh-TW': {
         home: {
             title: '你的外部 PM + 工程團隊｜AI 導入與系統整合',
-            description: 'Gk Wang — 你的外部 PM + 工程團隊。以 PM 思維拆解需求、以 RD 思維規劃並交付 AI 與系統整合解決方案，做值得信任的長期合作夥伴。Your external PM and engineering team for AI integration and system integration.',
+            description: 'Gk Wang — 你的外部 PM + 工程團隊。以 PM 思維拆解需求、以 RD 思維規劃並交付 AI 與系統整合解決方案，做值得信任的長期合作夥伴。',
             keywords: '外部 PM, 外包工程團隊, 需求分析, 專案規劃, AI Solutions Engineer, AI 工作流程, AI 導入, RAG, Workflow Automation, 系統整合, 客製化軟體, 台灣',
         },
         works: {

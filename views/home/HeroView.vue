@@ -10,7 +10,7 @@
             </p>
             <h1 class="display-title mb-8">
                 {{ copy.hero.titleLead }}
-                <span class="text-secondary">{{ copy.hero.titleAccent }}</span>
+                <span class="text-secondary d-inline-block">{{ copy.hero.titleAccent }}</span>
             </h1>
             <p class="text-h6 font-weight-regular text-lightgrey mb-10" :style="{ maxWidth: '640px', lineHeight: 1.8 }">
                 {{ copy.hero.paragraph }}
