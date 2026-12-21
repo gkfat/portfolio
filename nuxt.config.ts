@@ -69,6 +69,9 @@ export default defineNuxtConfig({
                 '/robots.txt',
             ],
             crawlLinks: true,
+            // 輸出 works.html 而非 works/index.html：Cloudflare Pages 會把目錄型網址 308 到帶尾斜線版本，
+            // 與 sitemap、canonical（無尾斜線）不一致
+            autoSubfolderIndex: false,
         },
         // 效能優化
         minify: true,

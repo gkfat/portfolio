@@ -55,4 +55,4 @@ Node.js >= 22 / pnpm 9.15.2（見 `.nvmrc`）。
 
 ### 部署
 
-Cloudflare Pages 使用 `cf:build`（`nuxt generate`，SSG）建構：Nitro preset 為 `cloudflare-pages-static`，輸出至 `dist/`（含 `_redirects`、`_headers`，無 `_worker.js`），Pages 的 build output directory 須設為 `dist`。`CF_PAGES` 環境下 `@nuxt/image` 改用 `provider: 'none'`（靜態輸出無法執行 ipx/sharp）。首頁為 `/`（`pages/index.vue`）；舊網址 `/home` 以 `routeRules` 301 導向 `/?ref=home`（由 preset 輸出到 `_redirects`，query 用來避開瀏覽器快取的舊 `/` → `/home` 301）。作品詳細頁路由由 `nuxt.config.ts` 讀取 `content/works/*.md` 的 `slug` 明確列入預渲染；新增作品後需重新 generate。
+Cloudflare Pages 使用 `cf:build`（`nuxt generate`，SSG）建構：Nitro preset 為 `cloudflare-pages-static`，輸出至 `dist/`（含 `_redirects`、`_headers`，無 `_worker.js`），Pages 的 build output directory 須設為 `dist`。`CF_PAGES` 環境下 `@nuxt/image` 改用 `provider: 'none'`（靜態輸出無法執行 ipx/sharp）。首頁為 `/`（`pages/index.vue`）；舊網址 `/home` 以 `routeRules` 301 導向 `/?ref=home`（由 preset 輸出到 `_redirects`，query 用來避開瀏覽器快取的舊 `/` → `/home` 301）。網址一律不帶尾斜線（`nitro.prerender.autoSubfolderIndex: false`）。作品詳細頁路由由 `nuxt.config.ts` 讀取 `content/works/*.md` 的 `slug` 明確列入預渲染；新增作品後需重新 generate。
