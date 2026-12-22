@@ -1,7 +1,7 @@
 ---
 title: "Orderflow: AI-assisted RFQ and quotation workflow"
 slug: 2026-business-ops-agent
-description: Turns inquiries scattered across email, LINE and screenshots into a quotation workflow that can be confirmed and traced. The LLM only extracts fields and flags what is inferred or missing; product matching, rule checks, quote drafts and approval are decided by code and people. Includes RBAC, customer ownership, an audit log, TLA+ state-machine verification and extraction-quality evaluation.
+description: Turns inquiries scattered across email, LINE and screenshots into a quotation workflow that can be confirmed and traced. The LLM only extracts fields and flags what is inferred or missing; product matching, rule checks, quote drafts and approval are decided by code and people. Includes RBAC, customer ownership, cost and margin, approval tiers, quote versions, an audit log, TLA+ state-machine verification and extraction-quality evaluation.
 tech:
   - Nuxt
   - Vue
@@ -33,6 +33,15 @@ images:
   - /images/works/2026-business-ops-agent/5.jpg
   - /images/works/2026-business-ops-agent/6.jpg
   - /images/works/2026-business-ops-agent/7.jpg
+  - /images/works/2026-business-ops-agent/8.jpg
+  - /images/works/2026-business-ops-agent/9.jpg
+  - /images/works/2026-business-ops-agent/10.jpg
+  - /images/works/2026-business-ops-agent/11.jpg
+  - /images/works/2026-business-ops-agent/12.jpg
+  - /images/works/2026-business-ops-agent/13.jpg
+  - /images/works/2026-business-ops-agent/14.jpg
+  - /images/works/2026-business-ops-agent/15.jpg
+  - /images/works/2026-business-ops-agent/16.jpg
 featured:
   order: 3
   context: "A distributor receives inquiries every day scattered across email, LINE and phone calls, and sales reps have to read each one, match products, look up historical prices and then build the quotation by hand."
@@ -52,6 +61,7 @@ featured:
 - **Project type**: Prototype / personal project. The company, customers and products are all simulated data and do not represent any real customer.
 - **Scenario**: A B2B industrial-parts distributor whose customers send inquiries by email, LINE or phone; sales reps turn them into quotations for a manager to approve.
 - **Product positioning**: Every Inquiry. One Clear Workflow. — turning scattered, vague, error-prone inquiries into a quotation workflow that can be traced, confirmed and managed.
+- **Current version**: The code now includes cost and margin (with a general-manager approval tier), immutable quote versions and revisions, in-app notifications, Excel / CSV inquiries, email reply threads with change proposals, and master-data import. The extraction-quality numbers below come from a single earlier run on `gpt-5-mini` and have not been re-run on the new version.
 - **My scope**: Requirements analysis, system design, full-stack development, deployment, TLA+ modeling and extraction-quality evaluation.
 - **Live demo**: <https://orderflow-agent.vercel.app> (choose a sales, manager or general-manager identity on the login page)
 - **Source code**: <https://github.com/gkfat/orderflow-agent>
@@ -77,7 +87,7 @@ featured:
   - A sales rep can only see inquiries and price history for their own customer contacts
   - Every step must show who did what and when
 - **Success metrics**: Field extraction accuracy, number of inferred values treated as confirmed (should be 0), manual correction rate, and duplicate quotations being 0
-- **Out of scope**: Real ERP / CRM integration, real mailbox ingestion, cost and margin, delivery feasibility, parsing PDF and spreadsheet attachments, the system sending quotations, multi-tenancy and billing
+- **Out of scope**: Real ERP / CRM integration, real mailbox ingestion, delivery feasibility, parsing PDF attachments, the system sending quotations, multi-tenancy and billing
 
 ## Proposed Solution
 
@@ -137,9 +147,22 @@ featured:
 - **Background briefing**: The LLM can call three read-only tools (this inquiry’s customer, a product-master search, this customer’s price history) to organize background. The tools are bound to this inquiry and have no parameter that accepts a customer or inquiry ID, so even if the source text says “look up another customer”, nothing is returned; every key point must cite a source the tools actually returned, and points without evidence are dropped; with no write tools, the briefing never changes any field, status or price.
 - **Manual entry**: Sales reps can type fields directly, paste LINE / email / phone-note text, or even upload a screenshot of a chat (a vision model first converts it to text, then it goes through the same extraction flow, and inferred values still need human confirmation).
 
+### Cost, margin and approval tiers
+
+- Managers maintain cost records (material, machining, surface treatment, outsourcing, packaging, freight; TWD only) on the cost page or through import. Records are immutable; a correction is a newer record with a later start date. Unit cost is the sum of the latest valid record per type, missing or expired costs count as unknown, and records older than 180 days are flagged as stale.
+- A quote draft stores a cost snapshot that is frozen on approval. A quote needs **general-manager** approval when its margin falls below the floor (default 15%), its discount reaches the threshold (default 8%), or a cost is unknown; only the general manager can change the approval policy.
+- Cost and margin are visible only to managers and the general manager; sales reps see only "needs general-manager approval" and cost-gap hints.
+
+### Quote versions, in-app notifications and data import
+
+- Every submission keeps one immutable quote version (content, cost and source, spec version, policy and rule versions, decider and reason); database triggers block edits and deletes. An approved quote can be revised (a reason is required) and goes through submission and approval again, and the person who started the revision cannot approve it; the detail page compares any two versions.
+- In-app notifications go to the relevant people when an inquiry needs information, is submitted, approved, rejected or returned to draft; the actor is excluded, the notification is written in the same transaction as the state change, and nothing is emailed.
+- Data import: managers import products, customers and contacts, customer aliases, history and costs from Excel / CSV through select file → map columns → preview (full validation, then rolled back) → confirm. Rows are upserted by natural key so re-uploading a file creates no duplicates, and rows with errors are skipped with a downloadable error list. No LLM is involved.
+- The system also accepts `.xlsx` / `.csv` inquiries (converted to text with cell positions and sent through the same extraction flow) and email reply threads: a reply is attached to the same inquiry and produces change proposals that a sales rep applies or skips.
+
 ### Business rules managers can adjust
 
-- Of the 10 rules, managers can enable or disable 5 (minimum order quantity, per-order cap, price floor, rush order, new customer) and choose whether a violation should “send back” or just “warn”.
+- Of the 12 rules, managers can enable or disable 7 (minimum order quantity, per-order cap, price floor, rush order, new customer, margin below floor, cost missing or expired) and choose whether a violation should “send back” or just “warn”.
 - The other 5 (product still supplied, product needs confirmation, currency, field needs confirmation, required spec missing) are prerequisites for pricing and are locked.
 - When two managers edit the same rule at once, version numbers are compared and only one succeeds.
 
@@ -197,7 +220,7 @@ Using fixed extraction results to verify the flow decisions of two scenarios, 2 
 - **Live demo**: <https://orderflow-agent.vercel.app> (simulated data; there is a daily submission limit)
 - **Suggested walkthrough**: Sign in as “Sales Chen Yi-chun” to see only the inquiries of your own contacts; switch to manager to see everything, approve quotations, assign owners and adjust business rules; open the S1 inquiry to see inferred-value confirmation, product matching and clarification of missing information.
 - **Walkthrough video**: not yet available
-- **Screenshots**: see the image list below (inquiry detail and inferred-value confirmation, product matching, quotation awaiting approval, inquiry inbox, business rules, analytics, landing page)
+- **Screenshots**: see the image list below, in order: inquiry detail with inferred-value confirmation, product matching, missing information and clarification, price history, quote awaiting approval, inquiry inbox, overview, new inquiry, quotes, customers, products and aliases, cost maintenance, data import, business rules, analytics and the landing page (all from local simulated data)
 
 ## Lessons Learned
 

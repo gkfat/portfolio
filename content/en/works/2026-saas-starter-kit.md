@@ -46,19 +46,6 @@ roles:
   - "Architecture design"
   - "Development"
   - "Automated deployment setup"
-featured:
-  order: 4
-  context: "Stores and brands commonly need membership features such as members, points, coupons, VIP tiers and online booking."
-  problem: "Every membership system has to be built from scratch, which is time-consuming and repetitive."
-  outcome: "A personal project (template) with a deployed, operable admin console and LINE member-card demo; the effect of adoption is not yet measured."
-  capabilities:
-    - "SaaS Architecture (Monorepo)"
-    - "RBAC"
-    - "LINE LIFF"
-    - "Automated deployment"
-  mockup:
-    desktop: "/images/works/2026-saas-starter-kit/1.jpg"
-    mobile: "/images/works/2026-saas-starter-kit/20.jpg"
 ---
 
 ## Overview
