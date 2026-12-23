@@ -20,6 +20,7 @@ export const zhTW: Copy = {
     ],
     header: {
         allWorks: '合作案例',
+        cta: '洽談專案',
         notes: '筆記',
         themeToLight: '切換為淺色主題',
         themeToDark: '切換為深色主題',

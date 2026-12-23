@@ -27,12 +27,12 @@
                             <span class="text-primary">{{ item.name }}</span>
                         </v-btn>
 
-                        <!-- 獨立頁面，與首頁段落錨點以分隔線區隔 -->
-                        <div class="header-group ml-4 pl-4 d-flex align-center ga-2">
+                        <!-- 獨立頁面，與首頁段落錨點以分隔線區隔；目前所在頁面由 router-link-active 標示 -->
+                        <div class="header-group ml-4 pl-4 d-flex align-center ga-1">
                             <v-btn
                                 v-if="copy.header.notes"
-                                variant="outlined"
-                                class="text-none"
+                                variant="text"
+                                class="text-none px-2"
                                 color="primary"
                                 :to="localePath('/notes')"
                             >
@@ -40,8 +40,8 @@
                             </v-btn>
 
                             <v-btn
-                                variant="outlined"
-                                class="text-none"
+                                variant="text"
+                                class="text-none px-2"
                                 color="primary"
                                 :to="localePath('/works')"
                             >
@@ -78,6 +78,15 @@
                                 <v-icon>{{ isDark ? 'mdi-weather-sunny' : 'mdi-weather-night' }}</v-icon>
                             </v-btn>
                         </div>
+
+                        <v-btn
+                            color="secondary"
+                            variant="flat"
+                            class="text-none ml-4"
+                            @click="onNavClick('#contact')"
+                        >
+                            {{ copy.header.cta }}
+                        </v-btn>
                     </v-col>
 
                     <v-col class="d-block d-md-none" cols="auto">

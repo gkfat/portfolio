@@ -4,6 +4,7 @@ slug: why-cold-emails-get-no-reply
 date: "2026-12-21"
 category: "接案心得"
 description: "B2B 陌生開發信我前後推翻了三版。記下每一版錯在哪，以及最後想通的三件事。"
+featured: true
 ---
 
 最近我在研究怎麼寫 B2B 陌生開發信，前後推翻了自己三版。把過程記下來，因為錯的地方，可能也是很多人在犯的。

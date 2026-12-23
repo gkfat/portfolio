@@ -41,6 +41,28 @@ export type Note = {
   date: string; // YYYY-MM-DD
   category: string; // 顯示於列表與文章頁的分類標籤
   description: string;
+  featured?: boolean; // /notes 頂部「精選」區
+}
+
+// Nuxt Content 解析後的文章 body（只列出會用到的欄位）
+export type NoteBodyNode = {
+  type: string;
+  value?: string;
+  children?: NoteBodyNode[];
+}
+
+export type TocLink = {
+  id: string;
+  depth: number;
+  text: string;
+  children?: TocLink[];
+}
+
+export type NoteDetail = Note & {
+  body: {
+    children: NoteBodyNode[];
+    toc?: { links: TocLink[] };
+  };
 }
 
 export type ListItem = {

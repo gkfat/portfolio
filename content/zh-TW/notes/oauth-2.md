@@ -4,6 +4,7 @@ slug: "oauth-2"
 date: "2024-08-29"
 category: "System Design"
 description: "最近公司在設計新的後台架構，趁這個機會整理了一下服務之間身分認證與存取權限的策略，首先從認真認識 OAuth 2.0 開始。"
+featured: true
 ---
 
 > 最近公司在設計新的後台架構，趁這個機會整理了一下服務之間身分認證與存取權限的策略，首先從認真認識 OAuth 2.0 開始。

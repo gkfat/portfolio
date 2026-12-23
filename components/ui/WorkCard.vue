@@ -21,14 +21,15 @@
                     tabindex="-1"
                     aria-hidden="true"
                 >
-                    <NuxtImg
-                        v-if="cover"
-                        :src="cover"
-                        alt=""
-                        loading="lazy"
-                        width="600"
-                        class="card-cover-image"
-                    />
+                    <ScreenshotFrame v-if="cover" bare>
+                        <NuxtImg
+                            :src="cover"
+                            alt=""
+                            loading="lazy"
+                            width="600"
+                            class="card-cover-image"
+                        />
+                    </ScreenshotFrame>
                     <v-icon
                         v-else
                         size="40"
@@ -90,6 +91,7 @@
 </template>
 
 <script lang="ts" setup>
+import ScreenshotFrame from '~/components/ui/ScreenshotFrame.vue';
 import type { Work } from '~/types';
 
 // 不命名為 props，避免與 v-hover slot 的 props 衝突
@@ -106,6 +108,7 @@ const cover = computed(() => cardProps.work.featured?.mockup.desktop ?? cardProp
 
 <style scoped>
 .card-cover {
+    width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
     border-bottom: 1px solid var(--hairline);

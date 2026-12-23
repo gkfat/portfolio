@@ -1,19 +1,14 @@
 <template>
     <div class="device-mockup">
         <!-- Desktop -->
-        <div class="device-desktop">
-            <div class="device-desktop-bar">
-                <span class="device-dot" />
-                <span class="device-dot" />
-                <span class="device-dot" />
-            </div>
+        <ScreenshotFrame ratio="16 / 10">
             <img
                 :src="desktopSrc"
                 :alt="copy.ui.desktopAlt.replace('{alt}', alt)"
                 class="device-desktop-img"
                 loading="lazy"
             >
-        </div>
+        </ScreenshotFrame>
 
         <!-- Mobile -->
         <div
@@ -31,6 +26,8 @@
 </template>
 
 <script lang="ts" setup>
+import ScreenshotFrame from '~/components/ui/ScreenshotFrame.vue';
+
 defineProps<{
     desktopSrc: string;
     mobileSrc?: string;
@@ -47,32 +44,10 @@ const copy = useCopy();
     padding-right: 28px;
 }
 
-.device-desktop {
-    border: 1px solid var(--hairline);
-    border-radius: 12px;
-    background: rgb(var(--v-theme-surface));
-    box-shadow: var(--shadow-card);
-    overflow: hidden;
-}
-
-.device-desktop-bar {
-    display: flex;
-    gap: 6px;
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--hairline);
-}
-
-.device-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--hairline);
-}
-
 .device-desktop-img {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    height: 100%;
     object-fit: cover;
     object-position: top left;
 }

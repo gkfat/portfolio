@@ -18,14 +18,8 @@
                         </template>
                     </p>
                     <h3 class="case-title">
-                        {{ splitTitle(work.title).main }}
+                        {{ work.title }}
                     </h3>
-                    <p
-                        v-if="splitTitle(work.title).sub"
-                        class="case-subtitle"
-                    >
-                        {{ splitTitle(work.title).sub }}
-                    </p>
                     <dl class="case-facts">
                         <dt>{{ copy.cases.problem }}</dt>
                         <dd>{{ work.featured.problem }}</dd>
@@ -100,15 +94,6 @@ const localePath = useLocalePath();
 
 const workTypeLabel = (type?: WorkType): string | undefined => (type ? copy.value.cases.workTypes[type] : undefined);
 
-// 「主標：副標」（英文為「Main: sub」）拆成主標與灰色副標；沒有冒號就只有主標
-const splitTitle = (title: string): { main: string; sub?: string } => {
-    const match = /^(.+?)(?:：|:\s)(.+)$/.exec(title);
-
-    return match ? {
-        main: match[1], sub: match[2],
-    } : { main: title };
-};
-
 const isFeaturedWork = (work: Work): work is FeaturedWork => Boolean(work.featured);
 
 // 首頁案例由各作品 front matter 的 featured 欄位決定，依 featured.order 排序
@@ -148,13 +133,6 @@ const { data: caseStudies } = await useAsyncData(`featured-case-studies-${locale
     font-size: clamp(1.5rem, 2.6vw, 2rem);
     font-weight: 700;
     line-height: 1.3;
-}
-
-.case-subtitle {
-    margin: 4px 0 0;
-    color: rgb(var(--v-theme-lightgrey));
-    font-size: 1.0625rem;
-    font-weight: 500;
 }
 
 .case-facts {

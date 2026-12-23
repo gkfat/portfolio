@@ -11,10 +11,12 @@
                 :aria-label="copy.ui.gallery.zoom.replace('{alt}', altFor(0))"
                 @click="open(0)"
             >
-                <LazyImage
-                    :src="images[0]"
-                    :alt="altFor(0)"
-                />
+                <ScreenshotFrame>
+                    <LazyImage
+                        :src="images[0]"
+                        :alt="altFor(0)"
+                    />
+                </ScreenshotFrame>
             </button>
         </div>
 
@@ -32,10 +34,12 @@
                     :aria-label="copy.ui.gallery.zoom.replace('{alt}', altFor(index))"
                     @click="open(index)"
                 >
-                    <LazyImage
-                        :src="img"
-                        :alt="altFor(index)"
-                    />
+                    <ScreenshotFrame>
+                        <LazyImage
+                            :src="img"
+                            :alt="altFor(index)"
+                        />
+                    </ScreenshotFrame>
                 </button>
             </v-col>
         </v-row>
@@ -94,6 +98,7 @@
 
 <script lang="ts" setup>
 import LazyImage from './LazyImage.vue';
+import ScreenshotFrame from './ScreenshotFrame.vue';
 
 const props = defineProps<{
     images: string[]

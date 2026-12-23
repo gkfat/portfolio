@@ -22,7 +22,8 @@ export type Copy = {
     // 站內導覽（錨點相同，名稱依語系）
     nav: { label: string; anchor: string }[];
     header: {
-        allWorks: string; // 導向 /works 的按鈕
+        allWorks: string; // 導向 /works 的連結
+        cta: string; // 導覽列唯一的實心主要按鈕，捲到聯絡區
         notes?: string; // 導向 /notes 的連結；未提供的語系（沒有文章）不顯示
         themeToLight: string;
         themeToDark: string;

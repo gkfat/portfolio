@@ -16,7 +16,7 @@
                 </v-btn>
             </div>
 
-            <v-row no-gutters class="rule-top pt-10 ga-y-8">
+            <v-row no-gutters class="rule-top pt-10 gr-8">
                 <v-col
                     cols="12"
                     md="5"

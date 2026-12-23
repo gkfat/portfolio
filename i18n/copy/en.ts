@@ -20,6 +20,7 @@ export const en: Copy = {
     ],
     header: {
         allWorks: 'All Cases',
+        cta: 'Discuss a Project',
         themeToLight: 'Switch to light theme',
         themeToDark: 'Switch to dark theme',
         languageLabel: 'Switch language',

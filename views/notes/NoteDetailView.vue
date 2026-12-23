@@ -1,26 +1,48 @@
 <template>
     <article class="note-detail">
-        <v-container :max-width="808" class="mx-auto px-6">
-            <v-btn
-                variant="text"
-                color="primary"
-                :to="localePath('/notes')"
-                prepend-icon="mdi-arrow-left"
-                class="text-none px-0 mb-6"
-                :ripple="false"
-            >
-                全部筆記
-            </v-btn>
+        <v-container :max-width="1160" class="mx-auto px-6">
+            <div class="note-layout" :class="{ 'has-aside': hasToc }">
+                <div class="note-main">
+                    <v-btn
+                        variant="text"
+                        color="primary"
+                        :to="localePath('/notes')"
+                        prepend-icon="mdi-arrow-left"
+                        class="text-none px-0 mb-6"
+                        :ripple="false"
+                    >
+                        全部筆記
+                    </v-btn>
 
-            <h1 class="display-title mb-4" :style="{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)' }">
-                {{ note.title }}
-            </h1>
-            <p class="text-body-2 text-lightgrey mb-10">
-                <time :datetime="note.date">{{ note.date }}</time> · {{ note.category }}
-            </p>
+                    <h1 class="display-title mb-4" :style="{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)' }">
+                        {{ note.title }}
+                    </h1>
+                    <p class="text-body-2 text-lightgrey mb-10">
+                        <time :datetime="note.date">{{ note.date }}</time> · {{ note.category }} · 約 {{ minutes }} 分鐘
+                    </p>
 
-            <div class="note-content rule-top pt-6">
-                <MDContentRenderer :content="note" />
+                    <NoteToc
+                        v-if="hasToc"
+                        :links="tocLinks"
+                        class="d-lg-none"
+                    />
+
+                    <div class="note-content rule-top pt-6">
+                        <MDContentRenderer :content="note" />
+                    </div>
+
+                    <NoteShare :title="note.title" />
+
+                    <NoteAuthor />
+
+                    <NoteCta :group="group" />
+
+                    <RelatedNotes :notes="related" />
+                </div>
+
+                <aside v-if="hasToc" class="note-aside d-none d-lg-block">
+                    <NoteTocAside :links="tocLinks" />
+                </aside>
             </div>
         </v-container>
     </article>
@@ -28,11 +50,27 @@
 
 <script setup lang="ts">
 import MDContentRenderer from '~/components/ui/MDContentRenderer.vue';
-import type { Note } from '~/types';
+import NoteAuthor from '~/views/notes/NoteAuthor.vue';
+import NoteCta from '~/views/notes/NoteCta.vue';
+import NoteShare from '~/views/notes/NoteShare.vue';
+import NoteToc from '~/views/notes/NoteToc.vue';
+import NoteTocAside from '~/views/notes/NoteTocAside.vue';
+import RelatedNotes from '~/views/notes/RelatedNotes.vue';
+import type {
+    Note, NoteDetail,
+} from '~/types';
 
-defineProps<{ note: Note }>();
+const props = defineProps<{
+    note: NoteDetail; related: Note[];
+}>();
 
 const localePath = useLocalePath();
+
+const minutes = computed(() => readingMinutes(props.note.body.children));
+const group = computed(() => noteGroupOf(props.note.category));
+
+const tocLinks = computed(() => props.note.body.toc?.links ?? []);
+const hasToc = computed(() => countTocLinks(tocLinks.value) >= MIN_TOC_LINKS);
 </script>
 
 <style scoped>
@@ -45,6 +83,38 @@ const localePath = useLocalePath();
     .note-detail {
         padding-top: 140px;
     }
+}
+
+/* 窄螢幕單欄置中；桌機（lg，1280px）起右側多一欄 sticky 目錄 */
+.note-main {
+    max-width: 808px;
+    margin-inline: auto;
+}
+
+@media (min-width: 1280px) {
+    .note-layout.has-aside {
+        display: grid;
+        grid-template-columns: minmax(0, 808px) 240px;
+        gap: 56px;
+        justify-content: center;
+    }
+
+    .note-layout.has-aside .note-main {
+        margin-inline: 0;
+    }
+
+    .note-aside {
+        position: sticky;
+        top: 96px;
+        align-self: start;
+        max-height: calc(100vh - 128px);
+        overflow-y: auto;
+    }
+}
+
+.note-content :deep(h2),
+.note-content :deep(h3) {
+    scroll-margin-top: 88px;
 }
 
 .note-content :deep(h2) {
