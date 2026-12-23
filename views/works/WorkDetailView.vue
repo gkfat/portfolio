@@ -115,7 +115,7 @@
                             有類似的流程問題？先從健檢開始
                         </p>
                         <p class="text-body-2 text-lightgrey mb-4">
-                            一至兩週盤點一個部門、最多三條流程，報告歸你。
+                            一至兩週盤點一個部門的作業流程，報告歸你。
                         </p>
                         <div class="d-flex flex-wrap ga-3">
                             <v-btn
