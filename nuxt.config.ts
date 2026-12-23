@@ -23,6 +23,10 @@ const isCloudflare = Boolean(process.env.CF_PAGES) || Boolean(process.env.NITRO_
 export default defineNuxtConfig({
     compatibilityDate: '2026-06-14',
 
+    // build / generate 與 dev 共用 .nuxt 時，正式建置的伺服器檔會蓋掉 dev 的，造成 dev 壞掉（HMR 失效）。
+    // 正式建置的 script 以 NUXT_PROD_BUILD_DIR 指定另一個目錄，dev 維持 .nuxt
+    buildDir: process.env.NUXT_PROD_BUILD_DIR || '.nuxt',
+
     // 禁用自動添加尾隨斜線
     site: {
         url: siteConfig.domain,

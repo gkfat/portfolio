@@ -31,6 +31,7 @@ export const NOTE_GROUPS: ReadonlyArray<{
 const CATEGORY_GROUP = new Map<string, NoteGroup>([
     ['接案心得', 'freelance'],
     ['心法', 'freelance'],
+    ['AI 思維', 'freelance'],
     ['JavaScript', 'frontend'],
     ['TypeScript', 'frontend'],
     ['Framework', 'frontend'],

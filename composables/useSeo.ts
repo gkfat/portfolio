@@ -16,6 +16,8 @@ interface SeoOptions {
   description?: string;
   keywords?: string;
   image?: string;
+  type?: 'website' | 'article'; // og:type；文章頁用 article
+  publishedTime?: string; // article:published_time（YYYY-MM-DD）
   contentData?: any; // 從 markdown 或其他來源取得的內容資料
 }
 
@@ -105,9 +107,12 @@ export function useSeo(options: SeoOptions = {}) {
             {
                 name: 'description', content: description, 
             },
-            {
-                name: 'keywords', content: keywords, 
-            },
+            // 沒有關鍵字就不輸出空的 meta
+            ...(keywords ? [
+                {
+                    name: 'keywords', content: keywords,
+                },
+            ] : []),
             
             // Open Graph
             {
@@ -123,8 +128,13 @@ export function useSeo(options: SeoOptions = {}) {
                 property: 'og:url', content: `${siteConfig.domain}${route.path}`, 
             },
             {
-                property: 'og:type', content: 'website', 
+                property: 'og:type', content: options.type ?? 'website',
             },
+            ...(options.publishedTime ? [
+                {
+                    property: 'article:published_time', content: options.publishedTime,
+                },
+            ] : []),
             {
                 property: 'og:site_name', content: siteConfig.siteName, 
             },

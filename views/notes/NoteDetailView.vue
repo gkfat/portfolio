@@ -14,7 +14,7 @@
                         全部筆記
                     </v-btn>
 
-                    <h1 class="display-title mb-4" :style="{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)' }">
+                    <h1 class="display-title mb-4" :style="{ fontSize: 'clamp(1.625rem, 3.6vw, 2.375rem)' }">
                         {{ note.title }}
                     </h1>
                     <p class="text-body-2 text-lightgrey mb-10">
@@ -30,6 +30,8 @@
                     <div class="note-content rule-top pt-6">
                         <MDContentRenderer :content="note" />
                     </div>
+
+                    <NoteSeriesNavBlock v-if="series" :series="series" />
 
                     <NoteShare :title="note.title" />
 
@@ -52,16 +54,17 @@
 import MDContentRenderer from '~/components/ui/MDContentRenderer.vue';
 import NoteAuthor from '~/views/notes/NoteAuthor.vue';
 import NoteCta from '~/views/notes/NoteCta.vue';
+import NoteSeriesNavBlock from '~/views/notes/NoteSeriesNav.vue';
 import NoteShare from '~/views/notes/NoteShare.vue';
 import NoteToc from '~/views/notes/NoteToc.vue';
 import NoteTocAside from '~/views/notes/NoteTocAside.vue';
 import RelatedNotes from '~/views/notes/RelatedNotes.vue';
 import type {
-    Note, NoteDetail,
+    Note, NoteDetail, NoteSeriesNav,
 } from '~/types';
 
 const props = defineProps<{
-    note: NoteDetail; related: Note[];
+    note: NoteDetail; related: Note[]; series: NoteSeriesNav | null;
 }>();
 
 const localePath = useLocalePath();

@@ -94,7 +94,7 @@
                     md="9"
                     class="rule-top pt-8 pt-md-10"
                 >
-                    <h1 class="display-title mb-6" :style="{ fontSize: 'clamp(2rem, 4.5vw, 3.25rem)' }">
+                    <h1 class="display-title mb-6" :style="{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)' }">
                         {{ work.title }}
                     </h1>
                     <p class="text-h6 font-weight-regular text-lightgrey mb-10" :style="{ maxWidth: '720px', lineHeight: 1.7 }">

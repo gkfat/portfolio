@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h3 class="display-title mb-6" :style="{ fontSize: 'clamp(2rem, 4.5vw, 3.25rem)' }">
+        <h3 class="display-title mb-6" :style="{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)' }">
             {{ copy.contact.heading }}
         </h3>
         <p class="text-h6 font-weight-regular text-lightgrey mb-8" :style="{ maxWidth: '640px', lineHeight: 1.7 }">

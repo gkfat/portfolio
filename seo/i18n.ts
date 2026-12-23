@@ -45,10 +45,11 @@ export const seoI18n = {
             description: '做需求拆解、系統開發與接案過程中想通的事，寫給正在評估 AI 導入與流程改善的人，也寫給同行。',
             keywords: '筆記, 需求分析, B2B 開發, 系統開發',
         },
+        // 單篇文章的關鍵字由各篇 front matter 的 keywords 提供，沒寫就不輸出
         note: {
             title: '{title}',
             description: '{description}',
-            keywords: '筆記, 需求分析, B2B 開發, 系統開發',
+            keywords: '',
         },
         work: {
             title: '案例說明 - {title}',
@@ -75,7 +76,7 @@ export const seoI18n = {
         note: {
             title: '{title}',
             description: '{description}',
-            keywords: 'Notes, Requirements Analysis, System Development',
+            keywords: '',
         },
         work: {
             title: 'Case Study - {title}',

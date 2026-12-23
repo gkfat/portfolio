@@ -9,9 +9,9 @@ export default defineSitemapEventHandler(async (event) => {
         .find();
 
     // 文章只有中文版，不做語系展開
-    const notes = await serverQueryContent<{ slug?: string }>(event, '/notes')
+    const notes = await serverQueryContent<{ slug?: string; date?: string }>(event, '/notes')
         .where({ _locale: 'zh-TW' })
-        .only(['slug'])
+        .only(['slug', 'date'])
         .find();
 
     return [
@@ -22,6 +22,9 @@ export default defineSitemapEventHandler(async (event) => {
                 _i18nTransform: true,
             })), ...notes
             .filter(note => Boolean(note.slug))
-            .map(note => ({ loc: `/notes/${note.slug}` })),
+            .map(note => ({
+                loc: `/notes/${note.slug}`,
+                lastmod: note.date,
+            })),
     ];
 });

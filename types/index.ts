@@ -42,6 +42,10 @@ export type Note = {
   category: string; // 顯示於列表與文章頁的分類標籤
   description: string;
   featured?: boolean; // /notes 頂部「精選」區
+  keywords?: string[]; // 搜尋關鍵字；沒寫就不輸出 meta keywords
+  updated?: string; // 最後更新日（YYYY-MM-DD），用於 dateModified；沒寫則同 date
+  series?: string; // 系列名稱；同名文章依 seriesOrder 串成系列（上一篇／下一篇由頁面結構產生）
+  seriesOrder?: number;
 }
 
 // Nuxt Content 解析後的文章 body（只列出會用到的欄位）
@@ -49,6 +53,15 @@ export type NoteBodyNode = {
   type: string;
   value?: string;
   children?: NoteBodyNode[];
+}
+
+// 文章頁的系列導覽（由 series / seriesOrder 推導，不寫在內文）
+export type NoteSeriesNav = {
+  name: string;
+  index: number; // 目前是第幾篇（從 1 起算）
+  total: number;
+  prev?: Pick<Note, 'slug' | 'title'>;
+  next?: Pick<Note, 'slug' | 'title'>;
 }
 
 export type TocLink = {

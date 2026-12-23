@@ -24,8 +24,8 @@ const {
 
 <style lang="scss" scoped>
 .hamburger-menu {
-    width: 40px;
-    height: 32px;
+    width: 28px;
+    height: 20px;
 
     span {
         height: 3px;
@@ -48,14 +48,14 @@ const {
             width: 100%;
 
             &:nth-child(2) {
-                transform: translateY(14.5px) rotate(45deg);
+                transform: translateY(8.5px) rotate(45deg);
             }
             &:nth-child(3) {
                 opacity: 0;
                 transform: translateX(-20px);
             }
             &:nth-child(4) {
-                transform: translateY(-14.5px) rotate(-45deg);
+                transform: translateY(-8.5px) rotate(-45deg);
             }
         }
     }

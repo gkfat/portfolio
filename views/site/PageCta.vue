@@ -36,7 +36,7 @@ defineProps<{
 
 .page-cta-title {
     margin: 0 0 12px;
-    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-size: clamp(1.375rem, 2.5vw, 1.75rem);
     font-weight: 700;
     line-height: 1.3;
 }
