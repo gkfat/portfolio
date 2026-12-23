@@ -29,7 +29,7 @@
                     aspect-ratio="1"
                     cover
                     :max-width="220"
-                    class="ms-md-auto"
+                    class="avatar-photo ms-md-auto"
                 />
             </v-col>
         </v-row>

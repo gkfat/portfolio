@@ -6,7 +6,9 @@ import { seoI18n } from '~/seo/i18n';
 import { pageSeoMap } from '~/seo/pages';
 
 type SeoLocale = keyof typeof seoI18n;
-type SeoKey = keyof typeof seoI18n[SeoLocale];
+// 中文版有獨立頁面（健檢、合作方式…），英文版沒有對應字典，取用時可能為 undefined
+type SeoKey = keyof typeof seoI18n['zh-TW'];
+type SeoEntry = { title: string; description: string; keywords?: string };
 
 interface SeoOptions {
   key?: SeoKey;
@@ -43,7 +45,7 @@ export function useSeo(options: SeoOptions = {}) {
     };
 
     const seoKey = getSeoKey();
-    const dict = seoI18n[locale.value]?.[seoKey];
+    const dict = (seoI18n[locale.value] as Partial<Record<SeoKey, SeoEntry>>)[seoKey];
 
     // 支援模板字串替換的函數
     const replacePlaceholders = (template: string, data: any): string => {

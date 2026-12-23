@@ -43,6 +43,27 @@ const CATEGORY_GROUP = new Map<string, NoteGroup>([
     ['Project', 'project'],
 ]);
 
+// 列表分兩層：實作筆記（流程、產品判斷、接案、專案）在前；學習筆記（早期技術學習紀錄）收進存檔
+export type NoteLayer = 'practice' | 'learning';
+
+const PRACTICE_GROUPS: ReadonlyArray<NoteGroup> = [
+    'freelance',
+    'architecture',
+    'project',
+];
+
+export const NOTE_LAYERS: ReadonlyArray<{
+    key: NoteLayer; label: string;
+}> = [
+    {
+        key: 'practice', label: '實作筆記',
+    }, {
+        key: 'learning', label: '學習存檔',
+    },
+];
+
+export const noteLayerOf = (category: string): NoteLayer => (PRACTICE_GROUPS.includes(noteGroupOf(category)) ? 'practice' : 'learning');
+
 export const noteGroupOf = (category: string): NoteGroup => CATEGORY_GROUP.get(category) ?? 'other';
 
 // 同組別的其他文章（輸入需已依日期新到舊排序）

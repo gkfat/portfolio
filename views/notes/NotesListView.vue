@@ -8,7 +8,7 @@
                 筆記
             </h1>
             <p class="text-h6 font-weight-regular text-lightgrey mb-12" :style="{ maxWidth: '720px', lineHeight: 1.7 }">
-                做需求拆解、系統開發與接案過程中，想通的事。
+                做需求拆解、系統開發與接案過程中，想通的事。寫給正在評估 AI 導入與流程改善的人，也寫給同行。
             </p>
 
             <!-- 精選：給第一次來的讀者的起點 -->
@@ -98,7 +98,7 @@
 <script setup lang="ts">
 import type { Note } from '~/types';
 
-type FilterKey = 'all' | NoteGroup;
+type FilterKey = 'all' | NoteLayer;
 
 const localePath = useLocalePath();
 
@@ -120,24 +120,22 @@ const { data: notes } = await useAsyncData('notes', () =>
 const allNotes = computed(() => notes.value ?? []);
 const featuredNotes = computed(() => allNotes.value.filter(note => note.featured));
 
-const selected = ref<FilterKey>('all');
+// 預設只看實作筆記；早期的技術學習紀錄收在「學習存檔」，不佔第一印象
+const selected = ref<FilterKey>('practice');
 
-// 只列出實際有文章的組別
 const filterOptions = computed(() => [
-    {
+    ...NOTE_LAYERS.map(layer => ({
+        key: layer.key as FilterKey,
+        label: layer.label,
+        count: allNotes.value.filter(note => noteLayerOf(note.category) === layer.key).length,
+    })).filter(option => option.count > 0), {
         key: 'all' as FilterKey, label: '全部', count: allNotes.value.length,
-    }, ...NOTE_GROUPS
-        .map(group => ({
-            key: group.key as FilterKey,
-            label: group.label,
-            count: allNotes.value.filter(note => noteGroupOf(note.category) === group.key).length,
-        }))
-        .filter(option => option.count > 0),
+    },
 ]);
 
 const visibleNotes = computed(() => (selected.value === 'all'
     ? allNotes.value
-    : allNotes.value.filter(note => noteGroupOf(note.category) === selected.value)));
+    : allNotes.value.filter(note => noteLayerOf(note.category) === selected.value)));
 </script>
 
 <style scoped>

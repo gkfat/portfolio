@@ -105,6 +105,38 @@
                         <MDContentRenderer :content="work" />
                     </div>
 
+                    <!-- 中文版：案例到入口的路徑 -->
+                    <div
+                        v-if="isZh"
+                        class="work-cta soft-card mt-16"
+                        :style="{ maxWidth: '760px' }"
+                    >
+                        <p class="text-subtitle-1 font-weight-bold mb-2">
+                            有類似的流程問題？先從健檢開始
+                        </p>
+                        <p class="text-body-2 text-lightgrey mb-4">
+                            一至兩週盤點一個部門、最多三條流程，報告歸你。
+                        </p>
+                        <div class="d-flex flex-wrap ga-3">
+                            <v-btn
+                                :to="localePath('/health-check')"
+                                color="secondary"
+                                variant="flat"
+                                class="text-none"
+                            >
+                                看健檢內容
+                            </v-btn>
+                            <v-btn
+                                :to="localePath('/contact?type=health-check')"
+                                color="primary"
+                                variant="outlined"
+                                class="text-none"
+                            >
+                                申請健檢
+                            </v-btn>
+                        </div>
+                    </div>
+
                     <!-- Related Works -->
                     <div v-if="relatedWorks?.length" class="mt-16">
                         <p class="eyebrow text-secondary mb-4">
@@ -142,6 +174,7 @@ const typeLabel = computed(() => (props.work.type ? copy.value.cases.workTypes[p
 
 // Query related works based on related_works slugs
 const { locale } = useI18n();
+const isZh = computed(() => locale.value === 'zh-TW');
 
 const { data: allWorks } = await useAsyncData(`all-works-for-related-${locale.value}`, () =>
     queryContent<Work>('/works').where({ _locale: locale.value }).find(),
@@ -157,6 +190,10 @@ const relatedWorks = computed(() => {
 </script>
 
 <style scoped>
+.work-cta {
+    padding: 24px 26px;
+}
+
 .work-detail {
     padding-top: 100px;
     padding-bottom: 96px;

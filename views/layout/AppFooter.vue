@@ -10,7 +10,7 @@
                     variant="flat"
                     size="x-large"
                     class="text-none footer-cta"
-                    :href="`mailto:${contactInfo.email}`"
+                    v-bind="ctaProps"
                 >
                     {{ copy.footer.cta }}
                 </v-btn>
@@ -93,6 +93,10 @@ const currentYear = computed(() => createDate().year());
 
 const copy = useCopy();
 const localePath = useLocalePath();
+
+const ctaProps = computed(() => (copy.value.footer.ctaTo
+    ? { to: localePath(copy.value.footer.ctaTo) }
+    : { href: `mailto:${contactInfo.email}` }));
 </script>
 
 <style scoped>

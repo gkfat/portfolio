@@ -1,27 +1,59 @@
 import type { Copy } from './types';
 
 export const zhTW: Copy = {
-    nav: [
-        {
-            label: '服務', anchor: '#solutions',
-        },
-        {
-            label: '合作方式', anchor: '#process',
-        },
-        {
-            label: '案例', anchor: '#cases',
-        },
-        {
-            label: '關於', anchor: '#about',
-        },
-        {
-            label: '聯絡', anchor: '#contact',
-        },
-    ],
+    // 中文版改為獨立頁面導覽（見 header.links），不再使用首頁錨點
+    nav: [],
     header: {
-        allWorks: '合作案例',
-        cta: '洽談專案',
+        allWorks: '案例',
+        cta: '申請健檢',
+        ctaTo: '/contact?type=health-check',
         notes: '筆記',
+        menu: {
+            tagline: '外部 PM＋工程師\n把複雜的需求變成能運作的系統',
+            groups: [
+                {
+                    heading: '服務',
+                    items: [
+                        {
+                            label: '企業流程健檢', to: '/health-check',
+                        },
+                        {
+                            label: '網站建置', to: '/website',
+                        },
+                        {
+                            label: '系統整合與維運', to: '/integration',
+                        },
+                    ],
+                },
+                {
+                    heading: '內容',
+                    items: [
+                        {
+                            label: '案例', to: '/works',
+                        }, {
+                            label: '筆記', to: '/notes',
+                        },
+                    ],
+                },
+                {
+                    heading: '更多',
+                    items: [
+                        {
+                            label: '首頁', to: '/',
+                        },
+                        {
+                            label: '合作方式', to: '/collaboration',
+                        },
+                        {
+                            label: '關於', to: '/about',
+                        },
+                        {
+                            label: '聯絡', to: '/contact',
+                        },
+                    ],
+                },
+            ],
+        },
         themeToLight: '切換為淺色主題',
         themeToDark: '切換為深色主題',
         languageLabel: '切換語言',
@@ -29,31 +61,35 @@ export const zhTW: Copy = {
     },
     footer: {
         lead: '有想解決的流程問題？',
-        cta: '聯絡',
-        tagline: '你的外部 PM + 工程團隊 · 台灣',
+        cta: '申請健檢',
+        ctaTo: '/contact?type=health-check',
+        tagline: 'Gk Wang — 外部 PM＋工程師，把複雜的需求變成能運作的系統。',
         sitemapHeading: '網站',
-        linksHeading: '連結',
+        linksHeading: '聯絡',
         sitemap: [
             {
-                label: '服務', to: '/#solutions',
+                label: '流程健檢', to: '/health-check',
             },
             {
-                label: '合作方式', to: '/#process',
+                label: '網站建置', to: '/website',
             },
             {
-                label: '案例', to: '/#cases',
+                label: '系統整合與維運', to: '/integration',
             },
             {
-                label: '合作案例', to: '/works',
+                label: '合作方式', to: '/collaboration',
+            },
+            {
+                label: '案例', to: '/works',
             },
             {
                 label: '筆記', to: '/notes',
             },
             {
-                label: '關於', to: '/#about',
+                label: '關於', to: '/about',
             },
             {
-                label: '聯絡', to: '/#contact',
+                label: '聯絡', to: '/contact',
             },
         ],
         rights: 'Gk All rights reserved.',
@@ -404,14 +440,14 @@ export const zhTW: Copy = {
     },
     works: {
         eyebrow: 'Cases',
-        title: '合作案例',
-        lead: '我協助企業解決的實際問題：從系統整合、流程自動化到客製化軟體，包含合作案例與 Side Projects。',
+        title: '案例',
+        lead: '我協助企業解決的實際問題：從流程自動化、系統整合到客製軟體。合作專案與個人專案分開標示，模擬情境會註明。',
         filters: {
-            work: '合作案例', poc: 'POC', side_project: 'Side Projects',
+            work: '合作專案', poc: 'POC', side_project: '個人專案',
         },
         websiteAria: '網站',
         detail: {
-            back: '合作案例',
+            back: '案例',
             projectType: 'Project Type',
             period: 'Period',
             year: 'Year',

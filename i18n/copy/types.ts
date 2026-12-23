@@ -25,6 +25,12 @@ export type Copy = {
         allWorks: string; // 導向 /works 的連結
         cta: string; // 導覽列唯一的實心主要按鈕，捲到聯絡區
         notes?: string; // 導向 /notes 的連結；未提供的語系（沒有文章）不顯示
+        // 提供時改為「Logo＋漢堡」精簡 header，點開為全螢幕分組選單
+        menu?: {
+            tagline: string;
+            groups: { heading: string; items: { label: string; to: string }[] }[];
+        };
+        ctaTo?: string; // 主要按鈕的站內連結；未提供時捲到 #contact
         themeToLight: string;
         themeToDark: string;
         languageLabel: string;
@@ -33,6 +39,7 @@ export type Copy = {
     footer: {
         lead: string;
         cta: string;
+        ctaTo?: string; // 未提供時為 mailto
         tagline: string;
         sitemapHeading: string;
         linksHeading: string;

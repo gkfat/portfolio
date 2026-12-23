@@ -1,5 +1,5 @@
 <template>
-    <div v-show="mdAndUp" class="position-fixed right-0 bottom-0">
+    <div v-show="mdAndUp && !copy.header.ctaTo" class="position-fixed right-0 bottom-0">
         <v-container class="pb-0">
             <v-row no-gutters class="flex-column align-center">
                 <v-col cols="auto">
@@ -31,4 +31,5 @@ import { useDisplay } from 'vuetify';
 import { contactInfo } from '~/config/config';
 
 const { mdAndUp } = useDisplay();
+const copy = useCopy();
 </script>

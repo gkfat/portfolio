@@ -9,6 +9,8 @@
         <AppFooter />
     
         <AppFixedRight />
+
+        <FloatingCta />
     </v-app>
 </template>
 
@@ -16,6 +18,7 @@
 import AppFixedRight from '~/views/layout/AppFixedRight.vue';
 import AppFooter from '~/views/layout/AppFooter.vue';
 import AppHeader from '~/views/layout/AppHeader.vue';
+import FloatingCta from '~/views/layout/FloatingCta.vue';
 </script>
 
 <style scoped>

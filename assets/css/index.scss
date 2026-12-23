@@ -75,6 +75,12 @@
     box-shadow: var(--shadow-card);
 }
 
+// 個人照片：圓角 + 淡陰影（與 soft-card 同一組 token）
+.avatar-photo {
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card-hover);
+}
+
 // 區塊標題：中文大標 + 英文灰色副標
 .section-title {
     font-size: clamp(1.75rem, 3.2vw, 2.75rem);

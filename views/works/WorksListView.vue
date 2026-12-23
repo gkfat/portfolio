@@ -63,16 +63,30 @@ const { data: works } = await useAsyncData(`works-${locale.value}`, () =>
 
 const DEFAULT_ORDER = 999;
 
+// 與目標客群最相關的合作專案置頂（CNC MES、派車整合、EIP 簽核），其餘依年份
+const PRIORITY_SLUGS: ReadonlyArray<string> = [
+    '2024-cnc-mes',
+    '2024-welcabin-admin',
+    '2021-asink-eip',
+];
+
+const priorityOf = (slug: string): number => {
+    const index = PRIORITY_SLUGS.indexOf(slug);
+
+    return index === -1 ? PRIORITY_SLUGS.length : index;
+};
+
 // 只顯示有作品的類型，避免出現空的篩選分頁（例如尚無 POC 時）
 const types = computed(() =>
     allTypes.value.filter(type => (works.value ?? []).some(work => (work.type || 'work') === type.value)),
 );
 
-// 年份新到舊；同年度依 front matter 的 order（小的在前），未設定者維持原本順序
+// 精選案例優先；其餘年份新到舊，同年度依 front matter 的 order（小的在前），未設定者維持原本順序
 const filteredWorks = computed(() =>
     (works.value ?? [])
         .filter(work => (work.type || 'work') === selectedType.value)
-        .sort((a, b) => Number(b.year) - Number(a.year)
+        .sort((a, b) => priorityOf(a.slug) - priorityOf(b.slug)
+            || Number(b.year) - Number(a.year)
             || (a.order ?? DEFAULT_ORDER) - (b.order ?? DEFAULT_ORDER)),
 );
 </script>

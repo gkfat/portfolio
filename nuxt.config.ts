@@ -62,6 +62,12 @@ export default defineNuxtConfig({
                 '/works',
                 '/en',
                 '/en/works',
+                '/health-check',
+                '/website',
+                '/integration',
+                '/collaboration',
+                '/about',
+                '/contact',
                 '/notes',
                 ...workRoutes,
                 ...noteRoutes,
@@ -79,6 +85,9 @@ export default defineNuxtConfig({
         // 代碼分割優化
         rollupConfig: { output: { manualChunks: { 'vuetify-vendor': ['vuetify'] } } },
     },
+
+    // 公開設定（會編進靜態檔）：Web3Forms 的 public access key，由 NUXT_PUBLIC_WEB3FORMS_KEY 覆寫
+    runtimeConfig: { public: { web3formsKey: '' } },
 
     typescript: {
         strict: true,

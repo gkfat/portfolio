@@ -29,6 +29,7 @@ const props = defineProps<{ group: NoteGroup }>();
 
 const copy = useCopy();
 const localePath = useLocalePath();
+const { locale } = useI18n();
 
 // 接案、專案、架構類文章的讀者多半在評估合作；技術類文章先導向案例建立信任
 const CONSULTING_GROUPS: ReadonlyArray<NoteGroup> = [
@@ -52,13 +53,20 @@ type Action = {
     label: string; href?: string; to?: string;
 };
 
-const contactAction = computed<Action>(() => ({
-    label: '聊聊你的專案',
-    href: `mailto:${contactInfo.email}?subject=${encodeURIComponent(copy.value.contact.mailSubject)}`,
-}));
+const isZh = computed(() => locale.value === 'zh-TW');
+
+// 中文版導向健檢申請；英文版沒有健檢頁，維持直接來信
+const contactAction = computed<Action>(() => (isZh.value
+    ? {
+        label: '申請企業流程健檢', to: localePath('/contact?type=health-check'),
+    }
+    : {
+        label: '聊聊你的專案',
+        href: `mailto:${contactInfo.email}?subject=${encodeURIComponent(copy.value.contact.mailSubject)}`,
+    }));
 
 const worksAction = computed<Action>(() => ({
-    label: '看合作案例', to: localePath('/works'),
+    label: '看案例', to: localePath('/works'),
 }));
 
 const actions = computed<Action[]>(() => (isConsulting.value

@@ -15,7 +15,11 @@
     
                     <v-spacer />
     
-                    <v-col class="header-nav d-none d-md-flex align-center flex-nowrap" cols="auto">
+                    <v-col
+                        v-if="!copy.header.menu"
+                        class="header-nav d-none d-md-flex align-center flex-nowrap"
+                        cols="auto"
+                    >
                         <v-btn
                             v-for="item of navigation"
                             :key="item.anchor"
@@ -27,7 +31,7 @@
                             <span class="text-primary">{{ item.name }}</span>
                         </v-btn>
 
-                        <!-- 獨立頁面，與首頁段落錨點以分隔線區隔；目前所在頁面由 router-link-active 標示 -->
+                        <!-- 獨立頁面與首頁段落錨點以分隔線區隔 -->
                         <div class="header-group ml-4 pl-4 d-flex align-center ga-1">
                             <v-btn
                                 v-if="copy.header.notes"
@@ -83,13 +87,18 @@
                             color="secondary"
                             variant="flat"
                             class="text-none ml-4"
-                            @click="onNavClick('#contact')"
+                            v-bind="ctaProps"
                         >
                             {{ copy.header.cta }}
                         </v-btn>
                     </v-col>
 
-                    <v-col class="d-block d-md-none" cols="auto">
+                    <!-- 精簡 header（中文版）：漢堡在所有尺寸都顯示 -->
+                    <v-col
+                        class="d-flex align-center ga-2"
+                        :class="{ 'd-md-none': !copy.header.menu }"
+                        cols="auto"
+                    >
                         <MenuBtn />
                     </v-col>
                 </v-row>
@@ -97,8 +106,43 @@
         </v-app-bar>
     </v-fade-transition>
 
-    <!-- Mobile Navigation Sheet -->
+    <!-- 中文版：全螢幕分組選單 -->
+    <MenuOverlay
+        v-if="copy.header.menu"
+        :menu="copy.header.menu"
+        :cta="copy.header.cta"
+        :cta-to="copy.header.ctaTo"
+    >
+        <template #tools>
+            <v-btn
+                variant="text"
+                class="px-2 text-none"
+                :ripple="false"
+                :to="otherLocalePath"
+                :aria-label="copy.header.languageLabel"
+                :lang="otherLocale.code"
+                @click="toggleMobileMenu(false)"
+            >
+                <v-icon start>
+                    mdi-translate
+                </v-icon>
+                {{ otherLocale.label }}
+            </v-btn>
+            <v-btn
+                icon
+                variant="text"
+                :ripple="false"
+                :aria-label="isDark ? copy.header.themeToLight : copy.header.themeToDark"
+                @click="toggleTheme"
+            >
+                <v-icon>{{ isDark ? 'mdi-weather-sunny' : 'mdi-weather-night' }}</v-icon>
+            </v-btn>
+        </template>
+    </MenuOverlay>
+
+    <!-- Mobile Navigation Sheet（英文版） -->
     <v-sheet
+        v-else
         class="w-75 position-fixed top-0 right-0 bottom-0 mobile-nav-sheet"
         color="background"
         :style="{
@@ -173,6 +217,7 @@
 import { useDisplay } from 'vuetify';
 import Logo from '~/components/ui/Logo.vue';
 import MenuBtn from '~/components/ui/MenuBtn.vue';
+import MenuOverlay from '~/views/layout/MenuOverlay.vue';
 
 const {
     drawer, navigation, onNavClick, toggleMobileMenu,
@@ -198,6 +243,11 @@ const otherLocalePath = computed(() => switchLocalePath(otherLocale.value.code)
 const {
     isDark, toggleTheme,
 } = useThemeMode();
+
+// 主要按鈕：有站內連結時直接前往，否則（英文版）捲到聯絡區
+const ctaProps = computed(() => (copy.value.header.ctaTo
+    ? { to: localePath(copy.value.header.ctaTo) }
+    : { onClick: () => onNavClick('#contact') }));
 
 // 儲存原始滾動位置
 let scrollPosition = 0;
