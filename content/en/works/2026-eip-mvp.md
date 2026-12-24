@@ -1,7 +1,7 @@
 ---
 title: EIP internal approval system (MVP)
 slug: 2026-eip-mvp
-description: An enterprise intranet MVP built from the simplest core features of a spec that still run end to end: employee sign-in, departments and job titles, adjustable role permissions, a sequential-approval petition flow with in-app notifications, and an audit log.
+description: An approval system MVP with no workflow to configure: the sign-off path follows the organization chart, is previewed before submission, and supports reminders, resubmission and delegate reassignment, plus staff and organization management, adjustable role permissions, in-app notifications and an audit log.
 tech:
   - Nuxt
   - Vue
@@ -13,6 +13,7 @@ tech:
   - Zod
 year: 2026
 type: side_project
+url: https://eip-mvp--eip-mvp-19fda.asia-east1.hosted.app
 images:
   - /images/works/2026-eip-mvp/1.jpg
   - /images/works/2026-eip-mvp/2.jpg
@@ -28,6 +29,9 @@ images:
   - /images/works/2026-eip-mvp/12.jpg
   - /images/works/2026-eip-mvp/13.jpg
   - /images/works/2026-eip-mvp/14.jpg
+  - /images/works/2026-eip-mvp/15.jpg
+  - /images/works/2026-eip-mvp/16.jpg
+  - /images/works/2026-eip-mvp/17.jpg
 industry: "Enterprise internal management (EIP)"
 roles:
   - "Requirements analysis"
@@ -40,12 +44,13 @@ roles:
 
 - **Project type**: Personal project / MVP; all demo data is fictional.
 - **Scope**: From an EIP phase-one spec, the simplest core features that still run end to end: sign-in and accounts, organization and departments, role permissions, petition creation with sequential approval, and in-app notifications.
+- **Positioning**: The way the organization is arranged is the way approvals run.
 - **Stack**: Nuxt 4 (SPA) + Vuetify 3, a Nitro API backend and Firestore for storage (no ORM).
 
 ## Discovery
 
 - **Roles**: employees (file petitions and approve ones assigned to them), managers (approve, view people and organization), admins (maintain people and organization and role permissions, see all petitions) and superadmin (all permissions).
-- **Deliberately left out (for a production version)**: attachments, Excel import / export, co-signing and forwarding, conditional routing and multiple flows, flow versions, multi-department membership, offboarding handover, email / Teams notifications, SSO, printing / PDF.
+- **Deliberately out of scope (left for a production version)**: file attachments, Excel import / export, co-signing and forwarding, conditional branching and multiple flows, flow versioning, multiple department assignments, work handover on resignation, email / Teams notifications, SSO, printing / PDF.
 
 ## Proposed Solution
 
@@ -53,24 +58,27 @@ Make the petition a sequential approval flow derived automatically from the orga
 
 ### Feature tour
 
-The screenshots below show, in order: sign-in, dashboard, new petition, approval slip, moving to the next stage after approval, pending items, all petitions, org chart, job titles, employees, personal permissions, role permission matrix, audit log and the forced first-login password change.
+The screens are in the image list below, in order: visitor landing page, sign-in, dashboard, new petition, approval column, next step after approval, rejected and resubmit, to-do panel, all petitions, organization tree, titles and grades, staff, personal permissions, role permission matrix, audit log, profile and first-time password change.
 
+- Landing page and demo accounts: visitors see the highlights and a link to try it; the sign-in page lists demo accounts that fill in on click, including a read-only one that can view the permission matrix and audit log but not change them
 - Sign-in and accounts
-  - Employee number + password (scrypt hashing, httpOnly cookie, 8 hours); a first-login password change is forced
-  - Three consecutive failures from one IP lock it for 30 minutes (stored in the database); sign-ins and sign-outs are logged; disabled accounts cannot sign in
-- Dashboard and pending items
-  - Counts of petitions waiting for me, mine in approval and mine approved, plus recent notifications
-  - A side panel collects petitions awaiting my approval, unread notifications and account-security hints (for example still using the initial password)
+  - Employee number and password (scrypt hashes, httpOnly cookie, 8 hours); the initial password must be changed on first sign-in
+  - Three consecutive failures from one IP lock it for 30 minutes, with the state stored in the database; sign-ins and sign-outs are logged; disabled accounts cannot sign in
+- Dashboard and to-do panel
+  - Counts of petitions waiting for me, in progress and approved, plus recent notifications
+  - A side panel collects petitions to approve, unread notifications and account security hints (such as still using the initial password)
 - Petitions
-  - Create a petition (numbered `SP` + date + sequence); on submit the approval slip is generated as direct manager upward → department head → superadmin, skipping the applicant and duplicates, and submission is blocked when there is no approver
-  - The slip shows each stage's status and comment; the assigned approver can approve or send back with a comment, the applicant can withdraw, and authorized users can approve on someone's behalf
-  - Lists are split into mine, waiting for me and all petitions, with keyword and number search; regular users see only petitions they filed or take part in
-- In-app notifications: sent automatically on submission, when it is the next person's turn, and on approval, rejection or withdrawal; the home page shows the unread count and list
-- Organization: a department org chart (collapsible, click a node for details, with child-department, own-staff and total-staff counts) with a list view; deleting a department is a soft delete, staff become unassigned, child departments move up one level and historical petitions keep the original department name
-- Job titles: maintain titles, grades and the manager flag, with headcount per title for the employee form
-- Employees: create and edit, reset password, department, direct manager, role and title; status is not-yet-started / active / left (the first and last cannot sign in or be placed in an approval path); the list shows start date with tenure and last sign-in, and filters by status, department and title
-- Role permissions: a matrix of the four roles superadmin / admin / manager / user against permission codes, grouped, where each permission can be toggled and takes effect immediately (superadmin is locked so nobody locks themselves out); an individual can also be set to inherit / force allow / force deny, with effective permissions = role + allow − deny
-- Audit log: records changes to departments, employees, titles, role permissions and petitions with the actor, searchable by type and keyword, visible to admin and above by default
+  - A petition has a type and a title (numbered `SP` + date + sequence). The path is generated as “direct managers upward → department head”, skipping yourself and duplicates; it is previewed before submission, and submission is blocked when there is no approver
+  - The approval column shows each step’s status, comment and how long the current step has been waiting; the current approver approves or returns it, the applicant can send a reminder or withdraw, and a returned or withdrawn petition can be edited and resubmitted; authorized users can sign on someone’s behalf
+  - If an approver is disabled or has resigned, the pending step goes to their delegate, otherwise up the manager chain; if the applicant resigns, petitions in progress are voided
+  - Lists for “mine”, “waiting for me” and “all”, with type filter and keyword search; regular users see only petitions they filed or approve
+- In-app notifications on submission, next step, approval, return, withdrawal and reminder
+- Departments: a collapsible tree with node details, or a list; deletion is soft, and past petitions keep the original department name
+- Titles and grades: maintain titles, grades and managerial flags, with headcount
+- Staff: create and edit, reset password, department, direct manager, delegate, role and title; status is not started / active / resigned (only active staff can sign in and appear in approval paths), filterable by status, department and title
+- Role permissions: a matrix of superadmin / admin / manager / user against permission codes, each switchable with immediate effect (superadmin is locked); one person can also be set to inherit / force allow / force deny, so effective permission = role + allow − deny
+- Profile: your own employment details and effective permissions
+- Audit log: changes to departments, staff, titles, role permissions and petitions with who made them, searchable by type and keyword
 
 ## Architecture
 
@@ -82,6 +90,8 @@ The screenshots below show, in order: sign-in, dashboard, new petition, approval
 
 ## Implementation
 
+- The petition state machine is modeled in TLA+ (`tla/`)
+- A reminder endpoint notifies the approver when a step waits more than 24 hours; it needs a secret and Cloud Scheduler, and the schedule is not enabled on the live demo
 - Every write API validates its payload with Zod (petition content is capped at 5,000 characters), and the backend checks permissions per API call without trusting the front end
 - Login throttling is per source IP; behind a reverse proxy the trusted proxy depth must be set, otherwise everyone looks like one IP
 - Tests isolate data with a collection-name prefix, separate from real data, with a cleanup script
@@ -99,5 +109,5 @@ The screenshots below show, in order: sign-in, dashboard, new petition, approval
 
 ## Demo
 
-- The console requires sign-in; there is no public demo URL.
-- Demo flow: an employee files a petition → the IT manager approves → the general manager approves → closed, and the applicant gets an in-app notification.
+- **Live demo**: <https://eip-mvp--eip-mvp-19fda.asia-east1.hosted.app> (fictional data; click a demo account on the sign-in page to fill it in; the first load after idling takes a few seconds)
+- **Walkthrough**: an employee files a petition → the IT manager approves → the general manager approves → closed, and the applicant is notified.
