@@ -32,35 +32,35 @@ export default defineNuxtPlugin({
             theme: {
                 defaultTheme: initialTheme,
                 themes: {
-                    // 暖灰底 + 單一加深的灰藍 accent；token 語意——
+                    // 莫蘭迪色系：低彩度暖灰底 + 單一霧藍 accent；token 語意——
                     // primary = 主文字、secondary = 唯一強調色（主要 CTA、連結、focus）、
                     // lightgrey = 次要文字、dark = 稍亮的底（區塊/chip）、white = 前景色
                     light: {
                         dark: false,
                         colors: {
-                            white: '#2E2B28',
-                            primary: '#2E2B28',
-                            secondary: '#2F5F86',
-                            dark: '#E8E2D8',
-                            lightgrey: '#6B665E',
-                            warning: '#A5594F',
-                            background: '#F5F1EA',
-                            surface: '#FFFFFF',
-                            success: '#4F7A4C',
+                            white: '#3A3734',
+                            primary: '#3A3734',
+                            secondary: '#4F6877',
+                            dark: '#E1DAD0',
+                            lightgrey: '#635D57',
+                            warning: '#8C5852',
+                            background: '#EDE9E3',
+                            surface: '#F8F6F2',
+                            success: '#546751',
                         },
                     },
                     dark: {
                         dark: true,
                         colors: {
-                            white: '#E8E2D8',
-                            primary: '#E8E2D8',
-                            secondary: '#7FA6C6',
-                            dark: '#34322E',
-                            lightgrey: '#B5B0A5',
-                            warning: '#C4968F',
-                            background: '#22211F',
-                            surface: '#2B2A27',
-                            success: '#9DB39A',
+                            white: '#DDD7CD',
+                            primary: '#DDD7CD',
+                            secondary: '#9FB4BF',
+                            dark: '#41403C',
+                            lightgrey: '#B0AAA0',
+                            warning: '#C9A09A',
+                            background: '#2A2928',
+                            surface: '#343331',
+                            success: '#A6B49D',
                         },
                     },
                 },
