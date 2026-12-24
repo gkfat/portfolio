@@ -95,7 +95,7 @@ const cases: CaseCard[] = [
         title: 'Orderflow：AI 輔助詢價報價',
         problem: '規格缺漏來回追問、產品對不上料號、舊價格憑印象沿用。',
         action: 'LLM 擷取並標示推測與缺漏，產品匹配、價格規則與核准由程式與人決定。',
-        status: 'Prototype，38 封模擬信件評估欄位正確率 99.2%；正式環境成效尚未量測。',
+        status: 'Prototype，46 封模擬信件單次評估欄位正確率 100%；正式環境成效尚未量測。',
         tags: ['AI 工作流', '人工核准'],
     },
     {

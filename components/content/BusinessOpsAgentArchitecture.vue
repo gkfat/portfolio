@@ -243,20 +243,20 @@ import FlowNotes, { type FlowNote } from '~/components/ui/FlowNotes.vue';
 const { locale } = useI18n();
 
 const zh = {
-    ariaLabel: '系統架構：業務與主管透過瀏覽器使用詢價工作台，詢價信件經 Webhook 或人工建單進入 API；部署在 Vercel 的 Nuxt 4 包含詢價工作台與 Nitro API，API 呼叫 OpenAI 做結構化擷取與唯讀的背景簡報，並讀寫 Neon 上的 PostgreSQL',
+    ariaLabel: '系統架構：業務與主管透過瀏覽器使用詢價工作台，詢價信件經 Webhook 或人工建單進入 API；部署在 Vercel 的 Nuxt 4 包含詢價工作台與 Nitro API，API 呼叫 OpenAI 做結構化擷取，並讀寫 Neon 上的 PostgreSQL',
     users: '業務／主管',
     browser: '瀏覽器',
     mail: '詢價信件',
     mailSub: 'Webhook／人工建單',
     workbench: '詢價工作台',
     dbSub: '需求 · 報價 · 歷程',
-    caption: '單一 Nuxt 專案同時提供詢價工作台與 API；擷取與背景簡報交給 OpenAI，所有狀態與歷程存在 PostgreSQL。',
+    caption: '單一 Nuxt 專案同時提供詢價工作台與 API；擷取交給 OpenAI，所有狀態與歷程存在 PostgreSQL。',
     modules: [
         '權限與客戶歸屬',
         '擷取與格式驗證',
         '產品匹配與歷史價格',
-        '業務規則與缺漏（可設定）',
-        '報價草稿、核准與通知',
+        '業務規則、價格與交期',
+        '報價、核准、訂單與通知',
         'Audit Log',
     ],
     notes: [
@@ -270,7 +270,6 @@ const zh = {
                 '所有權限在伺服器端檢查；讀不到別人客戶的單（404），越權操作回 403 並記錄',
                 '狀態轉換帶前置狀態條件，併發時不互相覆蓋',
                 '外部 API 有逾時與有限次數重試，最終失敗可手動重試',
-                'AI 背景簡報只能呼叫三個綁定該詢價的唯讀工具，不寫入任何資料',
             ],
         },
         {
@@ -285,20 +284,20 @@ const zh = {
 };
 
 const en: typeof zh = {
-    ariaLabel: 'System architecture: sales and managers use the RFQ workbench in a browser; inquiry emails enter the API through a webhook or manual entry; the Nuxt 4 app on Vercel contains the workbench and the Nitro API, which calls OpenAI for structured extraction and a read-only background briefing, and reads and writes PostgreSQL on Neon',
+    ariaLabel: 'System architecture: sales and managers use the RFQ workbench in a browser; inquiry emails enter the API through a webhook or manual entry; the Nuxt 4 app on Vercel contains the workbench and the Nitro API, which calls OpenAI for structured extraction, and reads and writes PostgreSQL on Neon',
     users: 'Sales / Manager',
     browser: 'Browser',
     mail: 'RFQ emails',
     mailSub: 'Webhook / manual entry',
     workbench: 'RFQ workbench',
     dbSub: 'Requests · quotes · history',
-    caption: 'A single Nuxt project provides both the RFQ workbench and the API; extraction and the background briefing go to OpenAI, and all state and history live in PostgreSQL.',
+    caption: 'A single Nuxt project provides both the RFQ workbench and the API; extraction goes to OpenAI, and all state and history live in PostgreSQL.',
     modules: [
         'Permissions and customer ownership',
         'Extraction and format validation',
         'Product matching and price history',
-        'Business rules and gaps (configurable)',
-        'Quote drafts, approval and notifications',
+        'Rules, pricing and delivery',
+        'Quotes, approval and orders',
         'Audit Log',
     ],
     notes: [
@@ -312,7 +311,6 @@ const en: typeof zh = {
                 'All permissions are checked on the server; other customers’ requests cannot be read (404), and unauthorized actions return 403 and are logged',
                 'State transitions carry preconditions, so concurrent updates do not overwrite each other',
                 'External API calls have timeouts and a limited number of retries, and a final failure can be retried manually',
-                'The AI background briefing can only call three read-only tools bound to that inquiry, and never writes any data',
             ],
         },
         {
