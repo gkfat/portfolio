@@ -1,6 +1,6 @@
 <template>
     <div 
-        class="hamburger-menu position-relative d-flex justify-space-between align-end flex-column cursor-pointer" 
+        class="hamburger-menu position-relative d-flex justify-center align-center flex-column cursor-pointer" 
         @click="toggleMobileMenu"
     >
         <input 
@@ -10,7 +10,7 @@
             readonly
         >
         <span class="bg-primary" />
-        <span class="bg-secondary" />
+        <span class="bg-primary" />
         <span class="bg-primary" />
     </div>
 </template>
@@ -24,38 +24,27 @@ const {
 
 <style lang="scss" scoped>
 .hamburger-menu {
-    width: 28px;
-    height: 20px;
+    width: 40px;
+    height: 40px;
+    gap: 5px;
 
     span {
-        height: 3px;
+        width: 22px;
+        height: 2px;
         transition: all 0.3s ease;
         border-radius: 2px;
-
-        &:nth-child(2) {
-            width: 100%;
-        }
-        &:nth-child(3) {
-            width: 80%;
-        }
-        &:nth-child(4) {
-            width: 60%;
-        }
     }
-    
+
     input:checked {
         ~ span {
-            width: 100%;
-
             &:nth-child(2) {
-                transform: translateY(8.5px) rotate(45deg);
+                transform: translateY(7px) rotate(45deg);
             }
             &:nth-child(3) {
                 opacity: 0;
-                transform: translateX(-20px);
             }
             &:nth-child(4) {
-                transform: translateY(-8.5px) rotate(-45deg);
+                transform: translateY(-7px) rotate(-45deg);
             }
         }
     }

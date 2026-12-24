@@ -95,7 +95,7 @@
 
                     <!-- 精簡 header（中文版）：漢堡在所有尺寸都顯示 -->
                     <v-col
-                        class="d-flex align-center ga-2"
+                        class="d-flex align-center ga-2 pr-1 pr-md-3"
                         :class="{ 'd-md-none': !copy.header.menu }"
                         cols="auto"
                     >
