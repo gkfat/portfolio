@@ -1,32 +1,21 @@
 <template>
     <div v-if="images?.length">
-        <!-- Single image mode -->
-        <div
-            v-if="images.length === 1"
-            class="d-flex justify-center"
+        <!-- 小圖輪播：滑鼠停留、聚焦、觸控或預覽開啟時暫停 -->
+        <ul
+            ref="track"
+            class="strip"
+            @mouseenter="paused = true"
+            @mouseleave="paused = false"
+            @focusin="paused = true"
+            @focusout="paused = false"
+            @touchstart.passive="paused = true"
+            @touchend.passive="paused = false"
+            @touchcancel.passive="paused = false"
         >
-            <button
-                type="button"
-                class="thumb"
-                :aria-label="copy.ui.gallery.zoom.replace('{alt}', altFor(0))"
-                @click="open(0)"
-            >
-                <ScreenshotFrame>
-                    <LazyImage
-                        :src="images[0]"
-                        :alt="altFor(0)"
-                    />
-                </ScreenshotFrame>
-            </button>
-        </div>
-
-        <!-- Grid mode -->
-        <v-row v-else>
-            <v-col
+            <li
                 v-for="(img, index) in images"
                 :key="img"
-                cols="12"
-                sm="6"
+                class="slide"
             >
                 <button
                     type="button"
@@ -34,15 +23,15 @@
                     :aria-label="copy.ui.gallery.zoom.replace('{alt}', altFor(index))"
                     @click="open(index)"
                 >
-                    <ScreenshotFrame>
+                    <ScreenshotFrame ratio="16 / 10">
                         <LazyImage
                             :src="img"
                             :alt="altFor(index)"
                         />
                     </ScreenshotFrame>
                 </button>
-            </v-col>
-        </v-row>
+            </li>
+        </ul>
 
         <v-dialog
             v-model="viewerOpen"
@@ -107,8 +96,38 @@ const props = defineProps<{
 
 const copy = useCopy();
 
+const AUTOPLAY_INTERVAL_MS = 3000;
+
 const viewerOpen = ref(false);
 const current = ref(0);
+const paused = ref(false);
+const track = ref<HTMLUListElement | null>(null);
+let timer: ReturnType<typeof setInterval> | undefined;
+
+// 每次往後捲一張，到底後回到開頭
+function advance(): void {
+    const el = track.value;
+
+    if (!el || paused.value || viewerOpen.value) return;
+
+    const [first, second] = el.children;
+
+    if (!(first instanceof HTMLElement) || !(second instanceof HTMLElement)) return;
+
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
+
+    el.scrollTo({
+        left: atEnd ? 0 : el.scrollLeft + second.offsetLeft - first.offsetLeft,
+        behavior: 'smooth',
+    });
+}
+
+onMounted(() => {
+    // 使用者偏好減少動態時不自動輪播，仍可手動捲動
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    timer = setInterval(advance, AUTOPLAY_INTERVAL_MS);
+});
 
 function altFor(index: number): string {
     const { gallery } = copy.value.ui;
@@ -143,10 +162,31 @@ watch(viewerOpen, (isOpen) => {
     else window.removeEventListener('keydown', onKeydown);
 });
 
-onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
+onBeforeUnmount(() => {
+    clearInterval(timer);
+    window.removeEventListener('keydown', onKeydown);
+});
 </script>
 
 <style scoped>
+.strip {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    padding: 4px 0 12px;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.slide {
+    flex: 0 0 180px;
+    margin: 0;
+    list-style: none;
+    scroll-snap-align: start;
+}
+
 .thumb {
     display: block;
     width: 100%;
@@ -163,7 +203,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
 
 .thumb:focus-visible {
     outline: 2px solid rgb(var(--v-theme-secondary));
-    outline-offset: 4px;
+    outline-offset: -2px;
 }
 
 .viewer {

@@ -1,4 +1,11 @@
 <template>
+    <ImageGallery
+        v-if="images?.length"
+        class="mb-8"
+        :images="images"
+        :work-title="content.title"
+    />
+
     <ContentRenderer class="content-md" :value="content"/>
 
     <!-- Image Gallery -->

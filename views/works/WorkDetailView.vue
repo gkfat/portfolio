@@ -14,76 +14,74 @@
                             color="primary"
                             :to="localePath('/works')"
                             prepend-icon="mdi-arrow-left"
-                            class="text-none px-0 mb-6"
+                            class="text-none px-0 mb-4"
                             :ripple="false"
                         >
                             {{ copy.works.detail.back }}
                         </v-btn>
 
-                        <template v-if="typeLabel">
-                            <p class="eyebrow text-lightgrey mb-1">
-                                {{ copy.works.detail.projectType }}
-                            </p>
-                            <p class="text-body-1 mb-5">
-                                {{ typeLabel }}
-                            </p>
-                        </template>
+                        <div class="meta-card soft-card">
+                            <dl class="meta-list">
+                                <div v-if="typeLabel" class="meta-item is-half">
+                                    <dt>{{ copy.works.detail.projectType }}</dt>
+                                    <dd>{{ typeLabel }}</dd>
+                                </div>
+                                <div class="meta-item is-half">
+                                    <dt>{{ work.period ? copy.works.detail.period : copy.works.detail.year }}</dt>
+                                    <dd>{{ work.period ?? work.year }}</dd>
+                                </div>
+                                <div v-if="work.industry" class="meta-item">
+                                    <dt>{{ copy.works.detail.industry }}</dt>
+                                    <dd>{{ work.industry }}</dd>
+                                </div>
+                                <div v-if="work.roles?.length" class="meta-item">
+                                    <dt>{{ copy.works.detail.role }}</dt>
+                                    <dd>
+                                        <ul class="meta-tags">
+                                            <li v-for="role in work.roles" :key="role">
+                                                {{ role }}
+                                            </li>
+                                        </ul>
+                                    </dd>
+                                </div>
+                                <div class="meta-item">
+                                    <dt>{{ copy.works.detail.builtWith }}</dt>
+                                    <dd>
+                                        <ul class="meta-tags">
+                                            <li v-for="tech in work.tech" :key="tech">
+                                                {{ tech }}
+                                            </li>
+                                        </ul>
+                                    </dd>
+                                </div>
+                            </dl>
 
-                        <p class="eyebrow text-lightgrey mb-1">
-                            {{ work.period ? copy.works.detail.period : copy.works.detail.year }}
-                        </p>
-                        <p class="text-body-1 mb-5">
-                            {{ work.period ?? work.year }}
-                        </p>
-
-                        <template v-if="work.industry">
-                            <p class="eyebrow text-lightgrey mb-1">
-                                {{ copy.works.detail.industry }}
-                            </p>
-                            <p class="text-body-2 mb-5">
-                                {{ work.industry }}
-                            </p>
-                        </template>
-
-                        <template v-if="work.roles?.length">
-                            <p class="eyebrow text-lightgrey mb-1">
-                                {{ copy.works.detail.role }}
-                            </p>
-                            <p class="text-body-2 mb-5">
-                                {{ work.roles.join(' · ') }}
-                            </p>
-                        </template>
-
-                        <p class="eyebrow text-lightgrey mb-1">
-                            {{ copy.works.detail.builtWith }}
-                        </p>
-                        <p class="text-body-2 mb-5">
-                            {{ work.tech.join(' · ') }}
-                        </p>
-
-                        <div v-if="work.github || work.url" class="d-flex flex-column ga-2">
-                            <v-btn
-                                v-if="work.url"
-                                prepend-icon="mdi-open-in-new"
-                                variant="outlined"
-                                :href="work.url"
-                                target="_blank"
-                                color="primary"
-                                class="text-none justify-start"
-                            >
-                                {{ copy.works.detail.website }}
-                            </v-btn>
-                            <v-btn
-                                v-if="work.github"
-                                prepend-icon="mdi-github"
-                                variant="outlined"
-                                :href="work.github"
-                                target="_blank"
-                                color="primary"
-                                class="text-none justify-start"
-                            >
-                                {{ copy.works.detail.github }}
-                            </v-btn>
+                            <div v-if="work.github || work.url" class="meta-links">
+                                <v-btn
+                                    v-if="work.url"
+                                    prepend-icon="mdi-open-in-new"
+                                    variant="outlined"
+                                    size="small"
+                                    :href="work.url"
+                                    target="_blank"
+                                    color="primary"
+                                    class="text-none"
+                                >
+                                    {{ copy.works.detail.website }}
+                                </v-btn>
+                                <v-btn
+                                    v-if="work.github"
+                                    prepend-icon="mdi-github"
+                                    variant="outlined"
+                                    size="small"
+                                    :href="work.github"
+                                    target="_blank"
+                                    color="primary"
+                                    class="text-none"
+                                >
+                                    {{ copy.works.detail.github }}
+                                </v-btn>
+                            </div>
                         </div>
                     </div>
                 </v-col>
@@ -92,24 +90,25 @@
                 <v-col
                     cols="12"
                     md="9"
-                    class="rule-top pt-8 pt-md-10"
+                    class="work-main"
                 >
-                    <h1 class="display-title mb-6" :style="{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)' }">
-                        {{ work.title }}
-                    </h1>
-                    <p class="text-h6 font-weight-regular text-lightgrey mb-10" :style="{ maxWidth: '720px', lineHeight: 1.7 }">
-                        {{ work.description }}
-                    </p>
+                    <header class="work-card soft-card">
+                        <h1 class="display-title mb-3" :style="{ fontSize: 'clamp(1.375rem, 2.4vw, 1.75rem)' }">
+                            {{ work.title }}
+                        </h1>
+                        <p class="text-body-2 text-lightgrey mb-0">
+                            {{ work.description }}
+                        </p>
+                    </header>
 
-                    <div class="work-content" :style="{ maxWidth: '760px' }">
+                    <div class="work-content work-card soft-card mt-4">
                         <MDContentRenderer :content="work" />
                     </div>
 
                     <!-- 中文版：案例到入口的路徑 -->
                     <div
                         v-if="isZh"
-                        class="work-cta soft-card mt-16"
-                        :style="{ maxWidth: '760px' }"
+                        class="work-cta soft-card mt-4"
                     >
                         <p class="text-subtitle-1 font-weight-bold mb-2">
                             有類似的流程問題？先從健檢開始
@@ -190,6 +189,23 @@ const relatedWorks = computed(() => {
 </script>
 
 <style scoped>
+.work-card {
+    padding: 20px;
+}
+
+@media (min-width: 600px) {
+    .work-card {
+        padding: 32px 36px;
+    }
+}
+
+/* 卡片內第一個章節標題不需要再畫分隔線 */
+.work-content :deep(.content-md > h2:first-child) {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+
 .work-cta {
     padding: 24px 26px;
 }
@@ -206,22 +222,118 @@ const relatedWorks = computed(() => {
 }
 
 @media (min-width: 960px) {
+    /* 與左側卡片頂端對齊：返回按鈕高度 36px + 間距 16px */
+    /* 需高於 Vuetify no-gutters 對欄位 padding 的歸零 */
+    .v-row > .work-main {
+        padding-top: 52px;
+    }
+
     .meta-sticky {
         position: sticky;
         top: 96px;
     }
 }
 
-/* Case Study 章節標題：Swiss 風格 eyebrow + 分隔線 */
-.work-content :deep(h2) {
+.meta-card {
+    padding: 20px;
+}
+
+.meta-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    column-gap: 12px;
+}
+
+.meta-item {
+    grid-column: 1 / -1;
+    padding: 12px 0;
     border-top: 1px solid var(--hairline);
-    padding-top: 1rem;
-    margin: 2.5rem 0 1rem;
-    font-size: 0.8125rem;
+}
+
+.meta-item.is-half {
+    grid-column: auto;
+}
+
+/* 第一列不需要分隔線 */
+.meta-item:first-child,
+.meta-item.is-half + .meta-item.is-half {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.meta-item:first-child {
+    padding-bottom: 12px;
+}
+
+.meta-item dt {
+    margin-bottom: 4px;
+    color: rgb(var(--v-theme-lightgrey));
+    font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    line-height: 1.6;
     text-transform: uppercase;
-    color: rgb(var(--v-theme-secondary));
+}
+
+.meta-item dd {
+    color: rgb(var(--v-theme-primary));
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 2px 0 0;
+    list-style: none;
+}
+
+.meta-tags li {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(var(--v-theme-dark), 0.6);
+    font-size: 0.8125rem;
+}
+
+.meta-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+}
+
+.meta-links .v-btn {
+    flex: 1 1 auto;
+}
+
+/* Case Study 章節標題：霧藍色條 + 深色大字，上方分隔線區隔段落 */
+.work-content :deep(h2) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--hairline);
+    padding-top: 1.5rem;
+    margin: 2.5rem 0 1rem;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    /* 圖片列表標題帶 text-secondary（!important），需一併覆寫 */
+    color: rgb(var(--v-theme-primary)) !important;
+}
+
+.work-content :deep(h2)::before {
+    content: '';
+    flex: none;
+    width: 4px;
+    height: 1.1em;
+    border-radius: 2px;
+    background: rgb(var(--v-theme-secondary));
 }
 
 .work-content :deep(h3) {
