@@ -36,7 +36,7 @@ description: "為了深入學習 JavaScript，不能單單只是會使用 Ajax �
 
 第一種方式，就是透過原生的 `JavaScript` 去操作，一步步定義好每個 `XMLHttpRequest` 的 `method` 與 `function`，然後送出。
 
-關於使用原生 JS 操作 XMLHttpRequest，可以參考我之前寫的 [JavaScript 學習筆記 - XMLHttpRequest](/notes/js-xmlhttprequest)。
+關於使用原生 JS 操作 XMLHttpRequest，可以參考我之前寫的：[JavaScript 學習筆記 - XMLHttpRequest](/notes/js-xmlhttprequest)
 
 ### JQuery
 
